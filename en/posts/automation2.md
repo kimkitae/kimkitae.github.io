@@ -1,23 +1,33 @@
 ---
 layout: post
-title: "Espresso Android Practice Project"
+title: "The screen I’d add to my Espresso exercise"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/automation2/
 translation_url: /posts/automation2/
-description: A small repository for practicing Android element taps and assertions with Espresso.
+description: "A test can pass for the wrong reason when the expected result is already there before the first tap."
 categories: [Automation, Android, Espresso]
 tags: [Espresso]
 ---
 
-A minimal repository for practicing Android automation with Espresso. It covers the simplest flow: find a screen element, tap it, and verify the state.
+I built a small [Espresso practice project](https://github.com/kimkitae/PracticeAutomationEspressoAndroid) for Android. Find an element, tap it and check the result. If I were walking someone through it again, I’d spend more time on one extra screen, the one just before the tap.
 
-![Espresso practice flow: Android Studio build, emulator, test, assert](/assets/img/posts/renewal/automation2.svg)
+## When the answer is already on the screen
 
-*Figure 1. Build in Android Studio, run Espresso on an emulator, and assert the UI state.*
+Imagine a settings page where the test taps a notification switch and looks for “On.” Yesterday’s choice survived the last run. Today the switch starts on.
 
-- Repository: [PracticeAutomationEspressoAndroid](https://github.com/kimkitae/PracticeAutomationEspressoAndroid)
+A misplaced tap that leaves the switch alone could pass the final check. A perfectly aimed tap would turn it off and fail. One starting condition would reward the mistake and penalize the correct interaction.
 
-The project assumes Android Studio, SDK Manager, and an emulator are already set up. See the README for details. There is no XCUITest sample because I did not have an Apple developer account at the time. The example reflects the versions at the time of writing; check dependency versions when building with current Gradle and Android SDK.
+![A setting that has to change. Before the tap · Confirm the setting is off / Action · Tap the setting once / After the tap · Confirm the setting is on](/assets/img/posts/renewal/field-automation2.en.svg)
+
+*This fictional setting makes the initial screen part of the test.*
+
+## Two kinds of preparation
+
+The project assumes Android Studio, the SDK and an emulator. I didn’t have Apple developer enrollment at the time, so there’s no iOS example. Check Gradle and SDK versions if you build it today.
+
+Once the build is ready, I’d check the state of the installed app. If notifications are already on, that’s the first finding to report. I don’t want to file a defect against a switch I haven’t properly exercised yet.
+
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

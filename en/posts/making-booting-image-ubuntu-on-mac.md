@@ -1,72 +1,33 @@
 ---
 layout: post
-title: "Making an Ubuntu Bootable USB on macOS"
+title: "I made the Ubuntu USB on a Mac. The last check belonged on the LG Gram."
 author: KimKitae
 date: 2024-10-25 12:00:00 +0900
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/making-booting-image-ubuntu-on-mac/
 translation_url: /posts/making-booting-image-ubuntu-on-mac/
-description: Creating an Ubuntu bootable USB on macOS, including the disk verification and unmount steps required before using dd.
+description: "The computer writing an installer and the one booting it can tell me different things."
 categories: [server]
 tags: [ubuntu]
 ---
 
-This is the process I used to create a bootable USB while installing Ubuntu on an LG Gram laptop. `dd` destroys the target disk if you point it at the wrong device. Confirm that the target is really the USB before running any command below.
+When I installed Ubuntu on an LG Gram, I made the bootable USB on my Mac. Almost everything in my old notes happens on the Mac. The computer that actually needs the drive barely appears until the end.
 
-![Download ISO, identify disk, unmount, write with dd, verify](/assets/img/posts/renewal/making-booting-image-ubuntu-on-mac.svg)
+## Where I would pause
 
-*Figure 1. A safe order: verify the disk and unmount it before writing.*
+Once I have the [Ubuntu installation image](https://ubuntu.com/download), the most consequential choice is where to write it. Writing the image erases the contents of the target disk. A mistake here matters long before the first boot.
 
-## What you need
+I’d compare the disk list before and after plugging in the USB drive. Did a new device appear? Is it external? Does its capacity fit the drive in my hand? Any doubt would stop me. A disk number copied from an old example tells me too little.
 
-- Ubuntu Desktop or Server ISO ([download](https://ubuntu.com/download))
-- A USB drive of at least 4GB
-- `Disk Utility`, `diskutil`, and `dd` on macOS
+![Where the work changes hands. Preparation · Check the image on the Mac / Before writing · Compare disks before and after / Final check · Look for setup on the LG Gram](/assets/img/posts/renewal/field-making-booting-image-ubuntu-on-mac.en.svg)
 
-## Format and convert the ISO
+*The machine that writes the image hands the work to the one that must read it.*
 
-Format the USB as `MS-DOS(FAT32)` in Disk Utility. Then convert the ISO to UDRW in the terminal.
+## The check I can’t finish on the Mac
 
-```bash
-hdiutil convert -format UDRW -o ubuntu.img ubuntu.iso
-mv ubuntu.img.dmg ubuntu.img
-```
+Once the write finishes and I’ve safely ejected the drive, I’m done with the Mac. On the Gram I’d check whether the drive appears in the boot menu and whether selecting it brings up Ubuntu setup.
 
-`hdiutil convert` appends `.dmg`, so rename the output to the name used by `dd`. Keep the original ISO as a backup.
+A missing device and a stall after selection give me different places to look. Next time I’d write down which machine reached which screen instead of leaving myself a note that says “USB ready.”
 
-## Identify the target disk
-
-This is the most important step. Use `diskutil list` to see all disks and the USB identifier.
-
-```bash
-diskutil list
-```
-
-A USB drive is usually marked `external, physical`. Check the capacity and name together. Never choose an internal disk such as `/dev/disk0`. The `/dev/diskN` below must be replaced with the real value; do not copy it literally.
-
-```bash
-diskutil unmountDisk /dev/diskN
-```
-
-If unmounting fails with `Resource busy`, find out which process is using the disk. If necessary, use `diskutil unmountDisk force /dev/diskN`; if it still fails, rebooting is safer.
-
-## Write with dd
-
-Confirm once more that the target is the USB, then write.
-
-```bash
-sudo dd if=./ubuntu.img of=/dev/rdiskN bs=4m
-```
-
-On macOS, the raw device `/dev/rdiskN` can be faster. Adjust `bs` for your environment. Wait until writing finishes and do not unplug the USB in the middle.
-
-## Finish and verify
-
-```bash
-diskutil eject /dev/diskN
-```
-
-`diskutil list` should show the changed partition layout. If possible, boot the target laptop and confirm the installer starts. If it does not, check the ISO integrity, the USB drive, and secure boot settings in that order.
-
-This article does not assume a disk number. Never run the `dd` command without verifying the target, and never use it on a disk that contains data you need.
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

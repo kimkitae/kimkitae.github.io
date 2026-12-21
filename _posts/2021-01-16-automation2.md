@@ -1,20 +1,30 @@
 ---
-title: Espresso Android 연습 프로젝트
+title: "Espresso 연습에서 버튼을 누르기 전에 볼 것"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-11-08
-description: Espresso로 Android 화면의 요소 클릭과 Assertion을 연습할 수 있도록 만든 예제 저장소 소개입니다.
+last_modified_at: 2026-12-21
+description: "기대하는 결과가 시작 화면에 이미 있다면, 잘못된 동작도 검사를 통과할 수 있다."
 categories: [Automation, Android, Espresso]
 tags: [Espresso]
 translation_url: /en/posts/automation2/
 ---
 
-Espresso를 이용해 Android 자동화의 기초를 연습할 수 있도록 만든 예제 저장소입니다. 화면 요소를 찾아 클릭하고, 상태를 검증하는 가장 단순한 흐름을 다룹니다.
+Android에서 화면 요소를 찾아 누르고 결과를 확인하는 [Espresso 연습 프로젝트](https://github.com/kimkitae/PracticeAutomationEspressoAndroid)를 만들었다. 지금 이 예제를 다시 설명한다면 버튼을 누르기 직전의 화면을 한 장 더 보여 주고 싶다.
 
-![Espresso Android 연습 프로젝트의 빌드와 테스트 흐름](/assets/img/posts/renewal/automation2.svg)
+## 이미 정답이 보이는 화면
 
-*그림 1. Android Studio에서 빌드한 뒤 Espresso 테스트로 화면 동작을 검증하는 흐름.*
+알림을 켜는 가상의 설정 화면을 생각해 보자. 테스트는 알림 항목을 한 번 누른 다음 ‘켜짐’이라는 글자가 보이는지 확인한다. 그런데 어제 실행한 설정이 남아 오늘은 처음부터 켜져 있다면 어떨까.
 
-- 저장소: [PracticeAutomationEspressoAndroid](https://github.com/kimkitae/PracticeAutomationEspressoAndroid)
+가령 엉뚱한 곳을 눌러 설정이 그대로여도 마지막 검사는 통과할 수 있다. 반대로 정확히 눌러서 꺼졌다면 실패로 나온다. 같은 시작 조건 때문에 잘못 누른 쪽은 통과하고 제대로 누른 쪽은 떨어지는 셈이다.
 
-Android Studio와 SDK Manager, 에뮬레이터가 준비된 상태를 가정합니다. 자세한 설치는 README를 참고하세요. Apple 개발자 등록이 없어 XCUITest용 샘플은 포함하지 않았습니다. 예제는 작성 당시 버전을 기준으로 하므로, 최신 Gradle과 Android SDK에서 빌드할 때는 의존성 버전을 확인해야 합니다.
+![선택 상태를 확인하는 연습. 시작 화면 · 선택이 꺼져 있는지 확인 / 사용자 동작 · 항목을 한 번 누르기 / 결과 화면 · 선택이 켜졌는지 확인](/assets/img/posts/renewal/field-automation2.ko.svg)
+
+*실제 앱의 설정값을 사용하지 않은 예시다. 시작 화면도 검사의 일부로 포함했다.*
+
+## 실행 준비를 두 번 확인하는 이유
+
+이 프로젝트는 Android Studio와 SDK, 에뮬레이터를 준비해 실행하는 예제다. 당시에는 Apple 개발자 등록이 없어 iOS용 예제는 넣지 못했다. 지금 다시 빌드할 때는 Gradle과 SDK 버전도 확인해야 한다.
+
+빌드가 끝나면 설치된 앱에서 시작 상태를 본다. 처음부터 켜져 있다면 그 사실을 먼저 보고해야 한다. 그래야 누르는 동작까지 가 보지도 못한 일을 버튼의 결함으로 기록하지 않는다.
+
+*2026년 12월 21일 개정 · 처음 발행한 날짜는 그대로 두고 당시의 선택과 지금의 생각을 중심으로 다시 썼다.*

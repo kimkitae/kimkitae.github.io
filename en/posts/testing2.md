@@ -1,23 +1,35 @@
 ---
 layout: post
-title: "Test Cases and Coverage: A Reading Note"
+title: "118 passes, two failures. Would you ship today?"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/testing2/
 translation_url: /posts/testing2/
-description: A short, attributed reading note on DevelopSense's "Test Cases and Coverage" (2018-06-28).
+description: "I wrote two fictional test reports with the same numbers after reading Michael Bolton on coverage."
 categories: [Testing]
 tags: [Testing]
 ---
 
-This is a short note from reading Michael Bolton's “Test Cases and Coverage” on DevelopSense (2018-06-28). Original: [Test Cases and Coverage](https://developsense.com/blog/2018/06/test-cases-and-coverage)
+We ran 120 tests today. We passed 118, failed two and filed two defects.
 
-![Product factors and risks feeding a coverage outline and daily report](/assets/img/posts/renewal/testing2.svg)
+That’s my first fictional daily report. Thinking back to [Michael Bolton’s June 28, 2018 post on DevelopSense](https://developsense.com/blog/2018/06/test-cases-and-coverage), I wrote a second version without changing the numbers.
 
-*Figure 1. Start from product factors and risk, not from a test case list.*
+## Keep the count
 
-The original separates test case documents from testing activity and emphasizes a coverage outline driven by product factors and risk. It argues that a daily report should carry testability and risks to product value rather than pass/fail counts.
+We passed 118 of 120 tests. Both failures concern wording on the help screen. We couldn’t check whether an order survives a lost connection immediately after payment approval. Our test environment gave us no way to interrupt the connection at that moment.
 
-Read the original for the ideas and their context. This note is not a substitute for the article or a translation of it.
+![What the count leaves out. Run summary · 118 of 120 passed / Open risk · A disconnect after payment / Obstacle · No way to trigger it at approval](/assets/img/posts/renewal/field-testing2.en.svg)
+
+*Both reports are invented examples. The untested risk is absent from the two failures.*
+
+My eye goes straight to the last two sentences. Neither contributed to the run count. Running the same list again would leave exactly the same gap.
+
+## The line I’d keep in the next report
+
+Bolton distinguishes a document containing test cases from the activity of testing. I read his argument as an invitation to start with what could go wrong in the product and then map what we actually explored.
+
+In this example, alongside fixing those two defects, I’d ask for a way to create that precise interruption after payment. If the reader understands why I need it, that line has done more for the decision than the pass rate could.
+
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

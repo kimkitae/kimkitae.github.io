@@ -1,38 +1,33 @@
 ---
 layout: post
-title: "Updating WebDriverAgent for iOS 14+ (Historical Note)"
+title: "iOS 14.4 broke the connection. Appium had to stay put."
 author: KimKitae
 date: 2021-01-30 00:34:00 +0800
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/webdriveragent-upgrade/
 translation_url: /posts/webdriveragent-upgrade/
-description: A historical record of replacing only WebDriverAgent on iOS 14.4 in 2021. Use current xcuitest driver documentation today.
+description: "A narrow WebDriverAgent update in 2021 exposed a dependency I needed to bring along."
 categories: [Automation, iOS]
 tags: [Automation, iOS]
 ---
 
-This is a record of updating only WebDriverAgent on iOS 14.4 in 2021 without upgrading the entire Appium installation. The structure of Appium and the XCUITest driver has changed, so if you face a similar issue today, check the [`appium-xcuitest-driver` documentation](https://appium.github.io/appium-xcuitest-driver/) before following these commands.
+After I updated to iOS 14.4, my existing WebDriverAgent stopped working. It connected the automation to the device. Without that link I couldn’t check a single app feature.
 
-![The 2021 build relationship between Appium, WebDriverAgent, Carthage dependencies, and an iOS device](/assets/img/posts/renewal/webdriveragent-upgrade.svg)
+The project required me to keep our version of Appium. I opted to replace WebDriverAgent alone. With one folder to swap, it was tempting to think the scope of the change would be just as small.
 
-*Figure 1. Replacing WebDriverAgent and rebuilding its Carthage dependencies at the time.*
+## What the new folder lacked
 
-## The situation
+The build stalled while Carthage was preparing dependencies. The replacement folder lacked files the existing build relied on. I kept the relevant configuration and support files from the previous folder, restored them in the corresponding locations and fetched the dependencies again.
 
-After updating to iOS 14.4, the existing WebDriverAgent stopped working. The automation project required keeping the Appium version, so only WebDriverAgent had to change. The build failed in the Carthage wrapper.
+![Scope of the 2021 change. Keep · The project’s Appium version / Replace · WebDriverAgent on the test side / Check again · Dependencies of the old build](/assets/img/posts/renewal/field-webdriveragent-upgrade.en.svg)
 
-The workaround was to download files from the `appium/WebDriverAgent` repository and replace the existing `appium-webdriveragent` folder. Because the new folder lacked Carthage files, I preserved `Carthage`, `Scripts/carthage.sh`, `Cartfile`, and `Cartfile.resolved` from the old folder and copied them back, then ran `carthage-wrapper.sh bootstrap`.
+*The scope of the 2021 recovery. I wouldn’t use this as an installation guide today.*
 
-## What I would do now
+What exactly does it mean to go back to a working setup? Knowing the name of the installed version tells me very little about the extra pieces that made it build.
 
-Today the Appium XCUITest driver manages the WebDriverAgent build, and replacing the folder manually is not recommended. A safer sequence is:
+## What I would preserve next time
 
-1. Check the Appium and `appium-xcuitest-driver` versions in the official documentation.
-2. Confirm compatibility with the device iOS version and Xcode.
-3. Run diagnostics such as `appium driver doctor xcuitest`.
-4. If the issue remains, collect both the driver log and the WebDriverAgent build log.
+I’d first see whether I could recreate the old combination in a fresh environment. Only then would I change the device bridge and compare the two builds. I’d start with the [Appium XCUITest driver documentation](https://appium.github.io/appium-xcuitest-driver/) before reaching for my old folder swap.
 
-## Summary
-
-This article preserves a past troubleshooting path. Applying specific old commands to a current environment can make the problem worse. When reading older automation posts, separate “this is what we did then” from “this is what you should do now.”
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

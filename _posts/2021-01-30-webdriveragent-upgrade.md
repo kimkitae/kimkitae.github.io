@@ -1,35 +1,30 @@
 ---
-title: iOS 14+ WebDriverAgent 업데이트 기록
+title: "iOS 14.4에서 멈춘 테스트, Appium은 그대로 둬야 했다"
 author: KimKitae
-description: iOS 14.4 시점에 Appium의 WebDriverAgent만 업데이트해야 했던 경험을 정리한 역사적 기록입니다. 현재 환경에는 공식 문서를 우선하세요.
+description: "도구 하나만 교체하려다 기존 빌드에 기대고 있던 부분을 발견한 2021년의 기록이다."
 date: 2021-01-30 00:34:00 +0800
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 categories: [Automation, iOS]
 tags: [Automation, iOS]
 translation_url: /en/posts/webdriveragent-upgrade/
 ---
 
-이 글은 2021년 iOS 14.4 환경에서 Appium 전체를 올리지 않고 WebDriverAgent만 교체해야 했던 경험을 남긴 기록입니다. 현재의 Appium과 XCUITest 드라이버 구조와는 차이가 있으므로, 지금 같은 문제를 겪는다면 이 글의 명령을 그대로 따르기보다 [`appium-xcuitest-driver` 공식 문서](https://appium.github.io/appium-xcuitest-driver/)를 먼저 확인하세요.
+iOS 14.4로 올린 뒤 기존 WebDriverAgent가 동작하지 않았다. 이 도구가 단말과 테스트를 연결해 주니 여기서 멈추면 앱의 어느 기능도 확인할 수 없었다.
 
-![Appium과 WebDriverAgent, Carthage 의존성, iOS 단말 사이의 당시 빌드 관계](/assets/img/posts/renewal/webdriveragent-upgrade.svg)
+자동화 프로젝트 때문에 Appium은 당시 버전을 유지해야 했다. 나는 연결을 맡은 WebDriverAgent만 교체하기로 했다. 바꿀 폴더가 하나라서 변경 범위도 그만큼 작을 거라고 보기 쉬운 상황이었다.
 
-*그림 1. 당시 WebDriverAgent를 교체하고 Carthage 의존성을 다시 받아 빌드하던 흐름.*
+## 새 폴더에 없던 것
 
-## 당시 상황
+빌드 도중 의존성을 준비하는 Carthage 단계에서 막혔다. 새로 가져온 폴더에는 기존 빌드 과정이 사용하던 파일들이 없었다. 이전 폴더에서 관련 설정과 실행에 필요한 파일들을 따로 보관해 새 폴더의 같은 위치에 넣고, 필요한 의존성을 다시 받았다.
 
-iOS 14.4로 업데이트한 뒤 기존 WebDriverAgent가 동작하지 않았습니다. 자동화 프로젝트 때문에 Appium 버전은 유지해야 했고, WebDriverAgent만 최신 버전으로 바꿔야 했습니다. 빌드 중에는 Carthage 래퍼가 실패하는 오류가 발생했습니다.
+![바꿀 것과 남길 것. 유지 · 기존 프로젝트의 Appium 버전 / 교체 · 단말과 연결하는 WebDriverAgent / 다시 확인 · 이전 빌드가 사용한 의존성](/assets/img/posts/renewal/field-webdriveragent-upgrade.ko.svg)
 
-당시에는 `appium/WebDriverAgent` 저장소의 파일을 받아 기존 `appium-webdriveragent` 폴더를 교체하는 방식으로 해결했습니다. 새 폴더에는 Carthage 관련 파일이 없었기 때문에, 기존 폴더의 `Carthage`, `Scripts/carthage.sh`, `Cartfile`, `Cartfile.resolved`를 보관했다가 같은 위치에 다시 넣었습니다. 이후 `carthage-wrapper.sh bootstrap`을 실행해 의존성을 받았습니다.
+*2021년 당시의 복구 범위다. 현재 환경에서 그대로 따라 할 설치 절차는 아니다.*
 
-## 지금 다시 한다면
+여기서 생각해 볼 만한 건 ‘원래대로 돌아간다’는 말의 범위다. 설치했던 버전 이름을 안다고 해서 그 버전 옆에 어떤 준비물이 붙어 있었는지까지 알 수 있는 건 아니다.
 
-지금은 Appium의 XCUITest 드라이버가 WebDriverAgent 빌드를 관리하므로, 폴더를 직접 교체하는 방식은 권장되지 않습니다. 다음 순서로 확인하는 편이 안전합니다.
+## 다음에는 무엇을 보관할까
 
-1. Appium과 `appium-xcuitest-driver` 버전을 공식 문서에서 확인합니다.
-2. 단말의 iOS 버전과 Xcode 버전 호환성을 확인합니다.
-3. `appium driver doctor xcuitest` 등 진단 도구로 환경을 점검합니다.
-4. 그래도 해결되지 않으면 드라이버 로그와 WebDriverAgent 빌드 로그를 함께 첨부해 이슈를 확인합니다.
+지금 같은 일을 맡는다면 먼저 새 환경에서 기존 조합을 다시 만들 수 있는지 확인하겠다. 그 뒤 연결 도구만 바꿔야 차이가 드러난다. 당시의 폴더 교체법보다 [Appium의 XCUITest 드라이버 문서](https://appium.github.io/appium-xcuitest-driver/)를 먼저 확인하는 것도 그 때문이다.
 
-## 정리
-
-이 글은 당시의 문제 해결 과정을 보존하기 위한 기록입니다. 특정 버전의 명령을 현재 환경에 그대로 적용하면 오히려 문제가 커질 수 있습니다. 오래된 자동화 글을 읽을 때는 “그때는 이렇게 했다”와 “지금도 이렇게 해야 한다”를 구분하는 것이 중요합니다.
+*2026년 12월 21일 개정 · 처음 발행한 날짜는 그대로 두고 당시의 선택과 지금의 생각을 중심으로 다시 썼다.*

@@ -1,122 +1,35 @@
 ---
 layout: post
-title: "Configuring Ubuntu Networking with Netplan (DHCP and Static IP)"
+title: "Why I open a second terminal before changing a server address"
 author: KimKitae
 date: 2024-10-28 12:00:00 +0900
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/setting-network-setting/
 translation_url: /posts/setting-network-setting/
-description: Correct Netplan YAML nesting for wired and wireless DHCP and static IP, plus the console recovery checks to do before applying.
+description: "Revisiting my Ubuntu networking notes made me work backward from the connection I’ll need after the change."
 categories: [server]
 tags: [ubuntu]
 ---
 
-This article explains how to configure Ubuntu networking with Netplan. Applying a bad network change to a remote server can cut off access, so prepare console access and test with `netplan try` before `netplan apply`. Interface names, SSIDs, and IPs below are examples.
+There’s an odd dependency in changing a server address remotely. The very connection I use to make the change depends on the settings I’m editing. If it breaks, I may lose the place from which I meant to undo the change.
 
-![Check interfaces, write YAML, netplan try, apply, verify, rollback](/assets/img/posts/renewal/setting-network-setting.svg)
+I used to describe wired and wireless setup, then automatic and fixed addresses. Now I’d decide what I want to see in a second terminal before entering an address.
 
-*Figure 1. Confirm the interface and prepare recovery before applying a Netplan change.*
+## A route back
 
-## Find the interface
+I’d first check the actual network interface name on the server. A name from an example might refer to nothing on my machine. I’d save the old settings and confirm that I can reach a console if I lose remote access.
 
-```bash
-ip a
-```
+Then I’d use [Netplan](https://netplan.readthedocs.io/en/stable/netplan-yaml/) to try the change for a limited time. The trial is designed to revert an unconfirmed change. I’d still want a separate route back to the machine.
 
-Identify the wired and wireless interface names. `enp3s0` may be wired and `wlp0s20f3` wireless, but names vary by hardware and system. Replace the names in the configuration with the real values.
+![Before confirming the change. Current session · Keep a way back to the console / Trial settings · Check within the time limit / Fresh session · Connect to the intended address](/assets/img/posts/renewal/field-setting-network-setting.en.svg)
 
-Netplan files are usually under `/etc/netplan/`. Back up the existing file before editing.
+*I’d check that a new connection can start before closing the existing one.*
 
-```bash
-sudo cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.bak
-```
+## What an open terminal can’t tell me
 
-## Wired DHCP
+Text can still appear in an old session without telling me whether the next person can reach the new address. I’d open a fresh connection using the address we intend to use and make sure I’ve reached the right server. If we usually connect by name, I’d try that name too.
 
-The simplest configuration uses the interface name as a key and `dhcp4` beneath it.
+My finish line is simple. I can close the window in front of me and still get back to the same machine to carry on working.
 
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    enp3s0:
-      dhcp4: true
-```
-
-## Wireless DHCP
-
-For wireless, the interface name goes under `wifis`, and `access-points` goes beneath the interface. The old structure that placed the interface name under a fake `wlan0` key is invalid. Using `wifis` with networkd requires the `wpasupplicant` package, which may not be installed on a server image. Check with `dpkg -l wpasupplicant` and install it with `sudo apt install wpasupplicant` if needed. See the [Netplan documentation](https://netplan.readthedocs.io/en/stable/netplan-yaml/).
-
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  wifis:
-    wlp0s20f3:
-      dhcp4: true
-      access-points:
-        "YOUR_SSID":
-          password: "YOUR_WIFI_PASSWORD"
-```
-
-The SSID and password are placeholders. Because the file contains a plaintext password, restrict its permissions.
-
-```bash
-sudo chmod 600 /etc/netplan/50-cloud-init.yaml
-```
-
-## Static IP
-
-For a static address, set `dhcp4: false` and provide the address, default gateway, and DNS. The addresses below are documentation examples.
-
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    enp3s0:
-      dhcp4: false
-      addresses:
-        - 192.0.2.10/24
-      routes:
-        - to: default
-          via: 192.0.2.1
-      nameservers:
-        addresses:
-          - 1.1.1.1
-          - 9.9.9.9
-```
-
-A wrong static address can cut off SSH. Confirm that the address is unused on the same subnet and that the gateway is correct.
-
-## Validate and recover
-
-Check the syntax first.
-
-```bash
-sudo netplan generate
-sudo netplan try
-```
-
-`netplan try` reverts the configuration if you do not confirm within a timeout. That is especially useful during a remote session. After confirming it works, apply it.
-
-```bash
-sudo netplan apply
-```
-
-Verify the state:
-
-```bash
-ip a
-ip route
-resolvectl status
-ping -c 3 192.0.2.1
-```
-
-If access drops, use the server console or a physical keyboard, restore the backup, and run `netplan apply` again. In a cloud environment, confirm serial console or recovery-mode access beforehand.
-
-## Note
-
-Running `dhclient` directly can also obtain a lease, but it may conflict with Netplan-managed configuration. Using the Netplan configuration is more consistent. The YAML here is an example of the structure; validate it with `netplan generate` before applying.
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

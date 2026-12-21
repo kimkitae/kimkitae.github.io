@@ -1,38 +1,35 @@
 ---
 layout: post
-title: "Reading Community Ideas on Becoming a Better Tester"
+title: "The two screens I’d show a colleague before filing a bug"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/testing1/
 translation_url: /posts/testing1/
-description: A short, attributed reading note written in 2021 on the Ministry of Testing community thread "99 Things You Can Do To Become A Better Software Tester".
+description: "A Ministry of Testing reading note about changing an address and disagreeing over what should happen next."
 categories: [Testing]
 tags: [Testing]
 ---
 
-In 2018, the Ministry of Testing community collected ideas on what software testers can do to improve. This is a short reading note written in 2021. At that time, the original thread was still being updated.
+The [Ministry of Testing community thread](https://club.ministryoftesting.com/t/99-things-you-can-do-to-become-a-better-software-tester/17923) began in 2018 and was still growing when I read it in 2021. One contributor advised testers against treating developers as adversaries.
 
-- Original: [Community Thoughts: 99 Things You Can Do To Become A Better Software Tester v2.0](https://club.ministryoftesting.com/t/99-things-you-can-do-to-become-a-better-software-tester/17923)
+As a general reminder to get along, it leaves me with little to do when I sit down to file a bug. So I tried putting the advice to work just before writing a report.
 
-![Turning a community article into questions about team, product, technology, and collaboration](/assets/img/posts/renewal/testing1.svg)
+## The address saved. The order still shows the old one.
 
-*Figure 1. Instead of republishing the thread, turn it into questions for a team context.*
+Imagine changing your default delivery address in a shopping app. Reopen the address book and the new address is there. Open an order you’ve already paid for and the old address remains. If I write “Address change didn’t take effect,” which screen will my colleague open first?
 
-## How I read it
+![Which address should change?. Address book · The saved default / An existing order · The address on this purchase / The next order · The default offered at checkout](/assets/img/posts/renewal/field-testing1.en.svg)
 
-This is not a translation or a full repost. The original contains short contributions from many testers, and copying them would strip away their context. I converted the ideas into questions to ask about a team rather than summarizing them as my own experience.
+*One fictional address change, considered across three screens.*
 
-## Questions the reading raised
+I’d show the address book and the order details together. Then I’d give the order of events, payment first and the address change second. Automatically rerouting a confirmed order could itself be a serious problem.
 
-- **Team**: Do developers, product managers, and testers use the same language for quality? When we disagree, do we put the problem in the system rather than on a person?
-- **Product**: Can I explain the business value of this feature? Is the test scope connected to user journeys and risk rather than a list of screens?
-- **Technology**: Can I verify state through logs and APIs? Can I explain an automation failure when it happens?
-- **Collaboration**: Do I share what we learned, not just a pass/fail count?
+## A question that locates the disagreement
 
-The thread includes advice such as “don't make developers the enemy,” “learn the business,” and “testing is social.” The sentences are short, but living up to them takes a lot of conversation and observation.
+“Which order should be the first to use a change in the address book?” A developer and a product planner can compare their answers. If the answers differ, I have a much clearer idea of what to test next.
 
-## What stayed with me
+That’s what I took from the thread. Before putting my verdict in the bug title, I want to find the point where two people could look at the same screens and reasonably disagree.
 
-The methods were closer to basic habits than to sophisticated tools: ask good questions, keep evidence, and do not hide failures. This note does not replace the original. If the topic interests you, read the thread directly and choose the questions that fit your team.
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

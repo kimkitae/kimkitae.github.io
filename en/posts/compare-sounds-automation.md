@@ -1,105 +1,37 @@
 ---
 layout: post
-title: "Automating Notification Sounds with Audio Fingerprints"
+title: "I found the notification sound over the TV. What had passed?"
 author: KimKitae
 date: 2024-08-01 14:00:00 +0900
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-21
 lang: en
 permalink: /en/posts/compare-sounds-automation/
 translation_url: /posts/compare-sounds-automation/
-description: Using worldveil/dejavu audio fingerprints to verify a notification sound while separating capture failure, sound occurrence, false matches, and business completion.
+description: "An audio match made me reconsider how much a mobile test could claim about a listener’s experience."
 categories: [Automation, Testing]
 tags: [Testing, Automation]
 ---
 
-A notification sound leaves no trace on screen, so it is tempting to end verification with “the sound matched.” That single result actually hides four different questions: did the recording capture audio at all, did the sound occur, was it the expected sound, and did the user receive the notification? This article describes verifying notification sounds with audio fingerprints, and what I would add if rebuilding it today.
+The notification sound matched even with a television playing and my family talking in the background. That was one observation from my experiment with audio fingerprints. Reading it again, the part that matters most to me is where I made it.
 
-First, a correction. The original post introduced `appbaseio/dejavu` from Docker Hub as an audio fingerprint tool. That project is an Elasticsearch data viewer. Audio fingerprinting uses [`worldveil/dejavu`](https://github.com/worldveil/dejavu).
+## An action that leaves no trace on screen
 
-![Four branches: audio stream present, sound present, false-match check, and business completion](/assets/img/posts/renewal/compare-sounds-automation.svg)
+If a label changes after a tap, I can compare two screens. A chime comes and goes. I compared a reference sound with the audio in a recording instead.
 
-*Figure 1. The four questions need different evidence. If the first one fails, the rest prove nothing.*
+Suppose the test reports no match. The app may have stayed silent. A video with no audio at all could give me the same result. A beautifully captured screen tells me very little about whether I captured any sound.
 
-## What a fingerprint answers
+![Three questions about a sound. Recording · Could this file capture audio? / Recognition · Can I rule out a different chime? / Scope · What does the result establish?](/assets/img/posts/renewal/field-compare-sounds-automation.en.svg)
 
-An audio fingerprint does not compare waveforms. It extracts prominent peaks in time and frequency, turns them into hashes, and counts how many hashes overlap between a short recording and a reference. That is why it tolerates some compression and background noise.
+*I’d check the recording itself before comparing chimes.*
 
-`worldveil/dejavu` provides this in Python. The original environment ran PostgreSQL through Docker Compose and used the `songs` and `fingerprints` tables. Installation and run commands should come from the current README.
+## What I’d record next
 
-```python
-from dejavu import Dejavu
+I’d go back to the same room and record the TV and conversation with the target chime turned off. Then I’d play a different notification of similar length. If either file produced a match, I’d have to reconsider what that first success meant.
 
-config = {
-    "database": {"host": "127.0.0.1", "user": "dejavu", "password": "change-me", "database": "dejavu"},
-    "database_type": "postgres",
-}
-djv = Dejavu(config)
-djv.fingerprint_directory("reference_sounds/", [".mp3", ".wav"])
-```
+Those are controls I’d add today. The original observation can’t tell me how accurate the check would be on other devices or in other rooms.
 
-This is an abbreviated example of the shape. Configuration keys and supported databases vary by library version.
+I’d keep the wording of the report narrow. “The target sound was detected in the recording.” Whether somebody saw the notification or the underlying task finished would need evidence of its own.
 
-## First check: does the recording contain audio?
+*One correction to my earlier notes. I linked a different project with the same name. The audio fingerprinting project is [this version of Dejavu](https://github.com/worldveil/dejavu).*
 
-Android's `adb shell screenrecord` records video only and includes no audio ([official documentation](https://developer.android.com/tools/adb#screenrecord)). Appium's Android screen recording often uses the same command, so check the resulting file rather than assuming. The original states only that the device's Screen Recording was used; whether that file contained audio cannot be verified here.
-
-Run this only after confirming the file exists:
-
-```bash
-ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 notification.mp4
-```
-
-Empty output means there is no audio stream. That is not “the notification did not play”; it is “the capture path did not record sound.” Extract only when a stream exists.
-
-```bash
-ffmpeg -i notification.mp4 -vn -acodec pcm_s16le notification.wav
-```
-
-Then check whether the extracted file is silent. This command is meaningful only when an audio stream exists, and it does not exercise the matching algorithm.
-
-```bash
-ffmpeg -i notification.wav -af volumedetect -f null -
-```
-
-If `mean_volume` and `max_volume` are extremely low, look at the recorder, permissions, and volume settings first. Matching a silent file returns “no match,” and reading that as “no notification” points at the wrong cause.
-
-## Choose a threshold with positive and negative controls
-
-Dejavu returns a matched reference and a score. The hard question is the cutoff. Do not copy one from a tutorial: the distribution depends on the device, microphone position, volume, ambient noise, and OS audio processing.
-
-Collect four kinds of samples in your own environment instead.
-
-| Kind | Example | Expectation |
-|---|---|---|
-| Positive | The expected notification actually plays | High score against the reference |
-| Negative A | Only other system sounds | Low score |
-| Negative B | The notification does not play | Low score |
-| Confuser | A different notification from the same app | Distinguishable |
-
-If the lowest positive score sits clearly above the highest negative score, put the threshold between them. If the distributions overlap, no threshold on those samples separates them without error; a policy must trade false positives against false negatives, add a UI or API check, or change the recording conditions and signal. This procedure does not promise any accuracy figure.
-
-Keep the samples used to choose the threshold separate from the samples used to validate it. Choosing and validating on the same samples cannot support a generalization claim. The original observation — matching despite a TV and family conversation — is one environment's result, not performance under all noise.
-
-Once a threshold exists, log the score and the version of the reference audio. A score alone cannot explain why a run passed after the reference changed.
-
-## A diagnostic table
-
-| Symptom | Look at first | Meaning |
-|---|---|---|
-| Always “no match” | `ffprobe` output, signal presence, reference and time window | “No match” alone does not prove capture failure; check stream, signal, and reference in order |
-| Mostly silence | Volume settings, microphone permission, recording start time | Cannot judge whether the sound occurred |
-| Low positive and negative scores | Whether the reference is the actual notification | Reference mismatch or conversion loss |
-| High negative score | Score gap against the confuser | False match; separate references or change the checkpoint |
-| Match passes but the user sees nothing | UI screenshot, API state | Sound and notification display are separate |
-
-“The right event happened but a different sound played” and “no sound played” are different failures. Both can score poorly against a single reference, so that score alone cannot distinguish them. Registering other notification sounds as references lets you check for a match to a different sound. Use the scenario step and time window to narrow down whether the cause lies in configuration, the sound asset, or audio acquisition.
-
-## Sound is not business completion
-
-The sound occurring does not prove the notification was displayed correctly or the order was processed. Combine audio with UI or API checks. On failure, keep the original and extracted audio, the reference used, the score, and the scenario step. Keeping only the recording loses the comparison basis.
-
-## Verification boundary
-
-The command patterns were checked only on synthetic files. With FFmpeg 8.1, a video-only MP4 produced empty `ffprobe -select_streams a:0` output, a silent WAV reported `pcm_s16le` with mean/max -91.0dB, and a 440Hz tone reported -21.1/-18.1dB. That is a narrow check that stream selection and `volumedetect` behave as documented. Real device recording, Dejavu recognition, threshold accuracy, processing time, and business completion were not tested, and no recommended thresholds are given.
-
-Three things are immediately actionable: check for an audio stream before matching, set the threshold from positive and negative controls, and retain both the recording and the reference on failure. With those, “did it make a sound” and “did the check fail” stop being the same question.
+*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

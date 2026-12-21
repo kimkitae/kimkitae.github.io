@@ -1,120 +1,33 @@
 ---
-title: Ubuntu 서버 네트워크 설정하기(DHCP, 고정 IP)
+title: "원격 서버의 주소를 바꿀 때 터미널을 하나 더 여는 이유"
 author: KimKitae
 date: 2024-10-28 12:00:00 +0900
-last_modified_at: 2026-11-08
-description: Netplan으로 유선·무선 DHCP와 고정 IP를 설정하는 올바른 YAML 구조와 적용 전 복구 절차를 정리합니다.
+last_modified_at: 2026-12-21
+description: "우분투 네트워크 설정을 다시 정리하며 변경을 확정하기 전에 확인할 접속 경로를 먼저 생각했다."
 categories: [server]
 tags: [ubuntu]
 translation_url: /en/posts/setting-network-setting/
 pin: false
 ---
 
-Ubuntu 서버의 네트워크를 Netplan으로 설정하는 방법을 정리합니다. 원격 서버에서 네트워크 설정을 잘못 적용하면 접속이 끊길 수 있으므로, `netplan apply` 전에 콘솔 접근 수단을 준비하고 `netplan try`로 먼저 검증하세요. 아래 인터페이스 이름, SSID, IP는 모두 예시입니다.
+서버 주소를 바꾸는 작업에는 이상한 점이 있다. 설정을 바꾸는 데 쓰는 연결 자체가 방금 바꾼 설정에 달려 있다. 일이 잘못되면 원래대로 돌릴 명령을 내릴 자리도 함께 사라질 수 있다.
 
-![인터페이스 확인, Netplan 작성, netplan try, 적용, 검증으로 이어지는 네트워크 설정 흐름](/assets/img/posts/renewal/setting-network-setting.svg)
+예전에는 우분투에서 유선과 무선, 자동 주소와 고정 주소를 어떻게 설정하는지 순서대로 적었다. 지금은 주소를 입력하기 전에 두 번째 터미널에서 무엇을 확인할지부터 정하겠다.
 
-*그림 1. Netplan 설정을 적용하기 전에 인터페이스 확인과 복구 수단을 준비하는 순서.*
+## 저장하기 전에 돌아올 길부터
 
-## 인터페이스 확인
+먼저 서버에서 실제로 쓰는 네트워크 장치의 이름을 확인한다. 예시의 장치 이름이 내 서버와 같다는 보장은 없다. 원래 설정을 보관하고 원격 연결을 잃어도 콘솔로 들어갈 방법이 있는지 확인한다.
 
-```bash
-ip a
-```
+그다음 [Netplan](https://netplan.readthedocs.io/en/stable/netplan-yaml/)의 시험 적용 기능을 사용해 제한 시간 안에 확인할 기회를 둔다. 설정을 확정하지 않으면 되돌리도록 하는 기능이지만, 이것만 믿고 별도의 복구 수단을 생략하지는 않겠다.
 
-출력에서 유선과 무선 인터페이스 이름을 확인합니다. 예를 들어 `enp3s0`은 유선, `wlp0s20f3`은 무선일 수 있지만, 이름은 하드웨어와 시스템마다 다릅니다. 아래 설정의 이름은 반드시 실제 값으로 바꿔야 합니다.
+![설정을 확정하기 전에. 기존 접속 · 복구할 방법과 원래 설정 확보 / 시험 적용 · 제한 시간 안에 동작 확인 / 새 접속 · 변경한 주소로 다시 들어가기](/assets/img/posts/renewal/field-setting-network-setting.ko.svg)
 
-Netplan 설정 파일은 보통 `/etc/netplan/` 아래에 있습니다. 기존 파일을 덮어쓰기 전에 백업해 두세요.
+*기존 연결을 닫기 전에 새로운 연결이 시작되는지 확인하는 순서다.*
 
-```bash
-sudo cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.bak
-```
+## 열려 있는 창이 답해 주지 못하는 질문
 
-## 유선 DHCP
+기존 터미널에 글자가 계속 찍혀도 다음 사람이 바뀐 주소로 접속할 수 있을지는 아직 모른다. 새 창에서 실제로 쓸 주소로 접속해 의도한 서버가 맞는지 확인한다. 평소에 이름으로 접속한다면 그 이름으로도 다시 확인한다.
 
-가장 단순한 설정입니다. 인터페이스 이름이 키가 되고, 그 아래에 `dhcp4`를 둡니다.
+내가 일을 마쳤다고 판단하는 기준은 이제 명확하다. 지금 열려 있는 창을 닫아도 같은 서버에 다시 들어와 일을 이어갈 수 있어야 한다.
 
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    enp3s0:
-      dhcp4: true
-```
-
-## 무선 DHCP
-
-무선은 `wifis` 아래에 인터페이스 이름을 두고, 그 아래에 `access-points`를 넣습니다. 예전 글처럼 `wlan0` 아래에 실제 인터페이스 이름을 넣는 구조는 올바르지 않습니다. networkd에서 `wifis`를 사용하려면 `wpasupplicant` 패키지가 필요하며, 서버 이미지에는 기본 설치되어 있지 않을 수 있습니다. 설치 여부는 `dpkg -l wpasupplicant`로 확인하고, 필요하면 `sudo apt install wpasupplicant`로 추가하세요. 자세한 내용은 [Netplan 문서](https://netplan.readthedocs.io/en/stable/netplan-yaml/)를 참고하세요.
-
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  wifis:
-    wlp0s20f3:
-      dhcp4: true
-      access-points:
-        "YOUR_SSID":
-          password: "YOUR_WIFI_PASSWORD"
-```
-
-SSID와 비밀번호는 placeholder입니다. 설정 파일에 평문 비밀번호가 들어가므로 파일 권한을 제한하세요.
-
-```bash
-sudo chmod 600 /etc/netplan/50-cloud-init.yaml
-```
-
-## 고정 IP
-
-고정 IP를 사용할 때는 `dhcp4: false`로 두고 주소, 기본 게이트웨이, DNS를 지정합니다. 아래 주소는 문서용 예시입니다.
-
-```yaml
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    enp3s0:
-      dhcp4: false
-      addresses:
-        - 192.0.2.10/24
-      routes:
-        - to: default
-          via: 192.0.2.1
-      nameservers:
-        addresses:
-          - 1.1.1.1
-          - 9.9.9.9
-```
-
-고정 IP를 잘못 지정하면 SSH 접속이 끊길 수 있습니다. 같은 서브넷에서 사용하지 않는 주소인지, 게이트웨이가 맞는지 먼저 확인하세요.
-
-## 적용 전 검증과 복구
-
-문법을 먼저 검사합니다.
-
-```bash
-sudo netplan generate
-sudo netplan try
-```
-
-`netplan try`는 일정 시간 안에 확인 응답이 없으면 이전 설정으로 되돌립니다. 원격 접속 중이라면 이 기능이 특히 유용합니다. 정상 동작을 확인한 뒤 적용합니다.
-
-```bash
-sudo netplan apply
-```
-
-적용 후에는 다음으로 상태를 확인합니다.
-
-```bash
-ip a
-ip route
-resolvectl status
-ping -c 3 192.0.2.1
-```
-
-접속이 끊겼다면 서버 콘솔이나 물리 키보드로 접근해 백업 파일을 되돌리고 `netplan apply`를 다시 실행합니다. 클라우드 환경이라면 직렬 콘솔이나 복구 모드를 미리 확인해 두세요.
-
-## 참고
-
-`dhclient`를 직접 실행해 DHCP를 받는 방법도 있지만, Netplan이 관리하는 환경에서는 설정과 충돌할 수 있습니다. Netplan 설정을 사용하는 것이 일관적입니다. 이 글의 YAML은 구조를 설명하기 위한 예시이며, 실제 적용 전 `netplan generate`로 검증해야 합니다.
+*2026년 12월 21일 개정 · 처음 발행한 날짜는 그대로 두고 당시의 선택과 지금의 생각을 중심으로 다시 썼다.*

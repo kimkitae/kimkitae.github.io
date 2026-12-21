@@ -1,20 +1,30 @@
 ---
-title: APPIUM Android 연습 프로젝트
+title: "Appium으로 버튼을 눌렀다. 테스트도 통과한 걸까?"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-11-08
-description: Appium으로 Android 요소 클릭과 Assertion을 연습할 수 있도록 만든 예제 저장소 소개입니다.
+last_modified_at: 2026-12-21
+description: "Android 연습 프로젝트에 동작 뒤의 확인을 넣은 이유와, 검사가 제대로 작동하는지 확인할 작은 실험."
 categories: [Automation, Android, Appium]
 tags: [Appium]
 translation_url: /en/posts/automation1/
 ---
 
-Appium으로 Android 자동화를 처음 시작할 때 필요한 최소한의 예제를 모아 둔 저장소입니다. 요소를 찾아 클릭하고, 기대한 상태인지 확인하는 흐름을 직접 실행해 볼 수 있습니다.
+내가 만든 Android 연습 예제에서 Appium이 하는 일은 소박하다. 앱을 띄우고 화면에서 요소를 찾아 누른다. 그리고 기대한 상태가 됐는지 확인한다.
 
-![Appium Android 연습 프로젝트의 실행 흐름](/assets/img/posts/renewal/automation1.svg)
+## 한 번은 일부러 틀려 보기
 
-*그림 1. 예제 앱 실행, 요소 탐색, 클릭, Assertion으로 이어지는 연습 흐름.*
+지금 누군가 이 예제로 연습한다면 마지막 단계부터 바꿔 보라고 권하고 싶다. 예를 들어 버튼을 누르면 ‘저장됨’이라는 문구가 나타나는 앱을 상상해 보자. 첫 실행에서는 ‘저장됨’을 찾는다. 다음 실행에서는 똑같은 버튼을 누르되, 화면에 나올 리 없는 ‘전송됨’을 찾게 한다.
 
-- 저장소: [PracticeAutomationAppiumAndroid](https://github.com/kimkitae/PracticeAutomationAppiumAndroid)
+![같은 버튼을 두 번 누르는 실험. 첫 실행 · 저장됨을 기대한다 / 두 번째 실행 · 일부러 전송됨을 기대한다 / 확인할 결과 · 두 번째만 실패하는가?](/assets/img/posts/renewal/field-automation1.ko.svg)
 
-설치와 실행 방법은 저장소의 README를 참고하세요. 당시에는 Apple 개발자 등록이 없어 iOS용 샘플 IPA를 만들지 못했습니다. iOS 자동화에는 Appium의 XCUITest 드라이버를 사용하면 됩니다. 오래된 예제이므로 현재 Appium 버전과 Android SDK에 맞춰 일부 설정을 조정해야 할 수 있습니다.
+*가상의 저장 화면으로 만든 두 번의 연습이다. 두 번째 실행에서 원하는 결과는 실패다.*
+
+두 번 다 초록색이라면 첫 번째 성공을 믿기 어렵다. 확인 문장까지 도달했는지, 실패가 최종 결과에 반영됐는지부터 볼 일이다. 화면을 더 많이 누르는 예제를 추가해도 이 의문은 풀리지 않는다.
+
+## 예제를 작게 남겨 둔 이유
+
+[Android 연습 프로젝트](https://github.com/kimkitae/PracticeAutomationAppiumAndroid)에서는 이 짧은 흐름을 따라가 볼 수 있다. 당시에는 Apple 개발자 등록을 하지 않아 iOS용 샘플 앱은 준비하지 못했다. 오래된 프로젝트라 지금 실행한다면 저장소의 안내와 사용 중인 Appium·Android SDK 버전을 먼저 대조해야 한다.
+
+내가 이 예제에서 다시 보고 싶은 장면은 버튼이 눌리는 순간보다 한 줄을 틀리게 바꾸자 의도한 이유로 테스트가 멈추는 순간이다.
+
+*2026년 12월 21일 개정 · 처음 발행한 날짜는 그대로 두고 당시의 선택과 지금의 생각을 중심으로 다시 썼다.*
