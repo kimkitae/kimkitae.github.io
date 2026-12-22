@@ -107,9 +107,11 @@ tail_includes:
 
   <div class="content">
     {{ content }}
+    {% unless page.contact_in_body %}
     <p class="mt-4">
       <a href="{{ '/contact/' | relative_url }}">{% if page.lang == 'en' %}Discuss an automation or AX problem with Kitae at KFlowLabs{% else %}자동화나 AX 과제에 대해 김기태·KFlowLabs에 문의하기{% endif %}</a>
     </p>
+    {% endunless %}
   </div>
 
   <div class="post-tail-wrapper text-muted">
