@@ -3,7 +3,7 @@ layout: post
 title: "I budgeted two weeks for an ERP. Three months in, I was still working on teacher assignments."
 author: KimKitae
 date: 2026-11-09 12:00:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/ax-field-notes-01-erp/
 translation_url: /posts/ax-field-notes-01-erp/
@@ -12,9 +12,9 @@ categories: [Automation, AX]
 tags: [AX, ERP, work-automation]
 ---
 
-Every time I heard that teacher assignments weren’t working, I went back to the beginning of the rules. Take the student’s subject and level. Find teachers who match. What was I missing?
+Suppose two teachers meet every requirement for a class. Either can teach it. Whose name goes on the timetable?
 
-When we started moving paper requests into an ERP at a language school in the Philippines, I’d put the development work at about two weeks. More than three months later, I still hadn’t finished the assignment feature.
+I’d budgeted about two weeks to build the features that would replace paper requests at a language school in the Philippines. More than three months in, I was still working on class assignments. Each time someone told me an assignment had failed, I went back to the top of the same rules.
 
 ## The decision missing from the rules
 
@@ -32,14 +32,12 @@ I made a similar assumption with cleaning requests. I drew a grid of floors grou
 
 *Both reconstructions use the same five fictional requests. Try finding one request to handle next in each view.*
 
-A grid makes it easy to see which floor has the most work. For someone choosing the next request to handle, a row in a list is already a unit of work. Today I’d start by checking how much the overview I wanted had in common with the decision the person at the desk needed to make.
+Try finding the busiest floor in the diagram. The grid makes that easy. Now work through the requests, marking where you left off. With the list, you can simply move down one row at a time. I’d have missed that distinction again if I’d only asked which screen looked better.
 
 ## What I would bring to the first meeting
 
 I’d bring the assignment sheet and ask the coordinator to walk me through the last assignment they changed by hand. Was a qualified teacher missing from the list? Did nobody qualify? Or were all the right names there, yet the coordinator still needed to make a different choice?
 
-Any of the three could reach me as a report that assignments weren’t working. In the third case, another pass through the rules would tell me very little. What did the coordinator know at the moment of choosing? I wish I’d asked that three months earlier.
+In the first case I’d fix the search. In the second, no amount of rewriting the rules can produce a qualified teacher. In the third, I need to leave room for the coordinator to choose. All three could reach me as the same message: an assignment had failed.
 
 If you’re designing a similar workflow, [I’d like to hear about the last assignment someone changed by hand](mailto:kimkitae@kflowlabs.com).
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

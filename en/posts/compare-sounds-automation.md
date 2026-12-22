@@ -12,13 +12,13 @@ categories: [Automation, Testing]
 tags: [Testing, Automation]
 ---
 
-The TV was on and my family was talking. Both made it into the recording. When I compared the file with the reference, it still matched the notification I was looking for. I was pleased enough with that result to write it down in 2024.
+The TV was on and my family were talking when I ran an Appium test at home. I wanted to pick out one short notification sound from the app. I got a match against my reference clip.
 
 ## I thought of the apps that recognise songs
 
-Play a few seconds of music and an app tells you the song. In my case I already knew the answer. I needed to know whether a particular sound played at a particular point in a test.
+I thought of those apps that can name a song after hearing a few seconds. I already knew which sound I wanted. What I had to decide was when to start listening and when to stop.
 
-I registered the reference sound first. Then I used Appium to get to the right screen and started recording just before the expected chime. Once that part of the scenario was over, I stopped recording, brought the file back from the device and extracted the audio.
+I saved the reference sound first. Then I used Appium to get to the right screen and started recording just before the expected chime. Once that part of the scenario was over, I stopped recording, brought the file back from the device and pulled out the audio. I then compared it side by side with the reference.
 
 ![The two files in one check · Before the run / During the run / Comparison](/assets/img/posts/renewal/field-dec-compare-sounds-automation-1-en.svg)
 
@@ -28,10 +28,10 @@ I used audio fingerprinting to compare the sounds. My earlier post linked a diff
 
 ## What I can miss when I open a video
 
-A clean recording of the screen transition can look convincing. But [one common Android screen recording method](https://developer.android.com/tools/adb#screenrecord) leaves out audio. Nothing I do to a silent video track can tell me whether the app was quiet at the time.
+A clean recording of the screen transition can look convincing. But [one common Android screen recording method](https://developer.android.com/tools/adb#screenrecord) leaves out audio. No matter how I compare a file with no audio, I cannot tell whether the app was quiet at the time. So checking for an audio track before comparing is the safer order.
 
 ![Three questions about a sound. Recording · Could this file capture audio? / Recognition · Can I rule out a different chime? / Scope · What does the result establish?](/assets/img/posts/renewal/field-compare-sounds-automation.en.svg)
 
 *I’d check for an audio track before trying to recognise a chime.*
 
-I’d add one more recording to that experiment at home. Leave the TV on and turn off just the app chime. I wrote down that the tool found the sound when it was there. My notes don’t tell me whether it would also have claimed a match when it wasn’t.
+If I add one more run to that experiment at home, I would leave the TV on and turn off just the app chime. My notes say the tool found the sound when it was there, but they do not say whether it would claim a match when it is not. I would also remember that one observation cannot tell me how this holds up in another room or on another device.

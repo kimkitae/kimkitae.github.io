@@ -7,7 +7,7 @@ last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/setting-network-setting/
 translation_url: /posts/setting-network-setting/
-description: "My old networking notes contained two ways to ask for an address. I had to read them again to see why I’d kept both."
+description: "The two jobs look identical until the machine restarts. Either way an address shows up on screen. The difference appears on the next boot."
 categories: [server]
 tags: [ubuntu]
 ---
@@ -18,7 +18,7 @@ Under the first screen in my Ubuntu networking notes I wrote that no IP address 
 
 One section described requesting an address directly on the running machine. The other used Netplan, Ubuntu’s network configuration tool, to specify that the interface should obtain an address automatically.
 
-Both can leave an address on the screen. Send somebody a picture of that screen and they’d have a hard time telling which job I’d done. The difference matters when the machine starts again.
+Both routes can leave me looking at the same thing, an interface with an address. The difference matters at the next boot. This time the server has to request an address without me sitting there to do it.
 
 ![Three jobs in my notes. Connect now, Next startup, Fixed address](/assets/img/posts/renewal/field-dec-setting-network-setting-1-en.svg)
 
@@ -34,4 +34,4 @@ Today I’d open a second terminal before confirming a remote change. I’d keep
 
 *How I’d check that I could start a fresh connection to the changed address.*
 
-Being able to type in the window I already have tells me that connection is alive. To see whether I can come back later I need to connect from another window using the usual name or address. That’s the extra line I’d put under my first screenshot now.
+It’s reassuring when the terminal I left open still responds after a change. What I want to see is the first line of a new session opened at the changed address. I’d keep the original connection open until I saw it.

@@ -7,14 +7,14 @@ last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/quick-start-rag-and-llm-for-automation/
 translation_url: /posts/quick-start-rag-and-llm-for-automation/
-description: "I built a bot that looked up our automation scripts. Rerunning the search alone later produced five lines of evidence from two passages."
+description: "I put two synthetic passages into a search and asked for five nearest matches. The list came back full. The five lines did not point to five different passages. I was rerunning an example I had built in 2024."
 categories: [Automation, Testing, AI]
 tags: [Testing, AI]
 ---
 
 We’d accumulated a fair number of tests. When a similar scenario came up, I wanted to draw on the work we’d already done to write the next one. In 2024 I started by trying to train a model further.
 
-I wanted to keep the material local. I ran Llama 3 through Ollama and also tried fine-tuning. Memory use was high, but I kept thinking about what would happen after training. Our functions changed often. Would I have to train on the updated examples every time?
+I wanted to keep the material local, so I ran Llama 3 through Ollama and tried fine-tuning too. Memory use was high, but what bothered me more came after training. Our automation functions changed often, and I wondered whether every change would mean retraining on updated examples.
 
 ## The team could stay in Slack
 
@@ -28,9 +28,9 @@ I put it in the team’s existing Slack bot. People could describe a scenario an
 
 ## Ask for five when there are only two
 
-Later I isolated the search part of my old example and reran it with two distinct synthetic passages. I asked for five matches. I got the first passage once and the second four times.
+Later I isolated the search part of my old example and reran it on a small input. Neither the model nor any internal script was needed. I gave it two easy-to-tell-apart synthetic passages and asked for five matches. The first came back once, the second four times.
 
-The search library used [a missing-result marker](https://faiss.ai/cpp_api/struct/structfaiss_1_1IndexFlat.html) for the three spare slots. My example read that marker as a position in a list. It happened to point to the final item.
+The search tool filled the three spare slots with [a missing-result marker](https://faiss.ai/cpp_api/struct/structfaiss_1_1IndexFlat.html). My example read that marker as a position in the list. That position happened to point to the last item, so the empty slots looked like three more hits on the same passage.
 
 ![A two-item reproduction. Input · Two distinct synthetic passages / Request · Five nearest results / Observation · The second passage took four slots](/assets/img/posts/renewal/field-quick-start-rag-and-llm-for-automation.en.svg)
 
@@ -38,4 +38,4 @@ The search library used [a missing-result marker](https://faiss.ai/cpp_api/struc
 
 That was a synthetic reproduction. I can’t tell whether anyone saw it in Slack at the time.
 
-It made me reconsider the source list under each reply. Five lines can look like quite a body of evidence. Next time I’d let readers jump straight to the passage behind each line. Then they could tell whether they’d found different parts of a document or the very same text several times.
+When I see five references under an answer now, I want to open the second and third. Two passages from the same document might each tell me something useful. Four copies of the same passage still give me just one piece of evidence.

@@ -12,9 +12,9 @@ categories: [Automation, TestPlatform]
 tags: [Testing, TestPlatform]
 ---
 
-Whenever a test reached the point where a verification text was due, I’d go looking for the phone. Easy enough if I had it. If a colleague did, I had to ask whether the message had arrived and wait for a reply.
+When an automated test stopped at the verification text, I went looking for the phone first. If I had it, I could check right away. If a colleague had it, I asked whether the message had arrived and waited for an answer.
 
-That got old. The test had made it this far on its own and now it was waiting for a person to read a text.
+The page I eventually built still has a field for the person looking after each phone. I’d started this project to stop bothering that very person. Why keep their name on the page?
 
 ## The first version was an Android app
 
@@ -28,7 +28,7 @@ As we added phones, I wanted to see them together. I built a web server and went
 
 I’d put the last arrival time and the connection status in separate fields. Both phones above last received a message at the same time. If nothing new appeared now, I’d check with the person responsible for the second phone first. With the app disconnected from the server, a text could reach that phone without ever appearing on my screen.
 
-Looking back, the field for the person responsible still makes me smile. I built the app because I was tired of asking colleagues to read me a message. Then I made a screen that tells me whom to ask. Asking someone to check one disconnected phone feels quite different from asking them to read every text.
+At first I needed a colleague to read me each message. With the dashboard I could ask them to check the one phone that had gone offline. Same colleague, very different reasons to pick up the phone.
 
 ## Adding one more phone
 
@@ -44,8 +44,8 @@ I added a lookup API so an automated test could check for a recent message. The 
 
 *An example with two requests and the replies arriving in reverse order.*
 
-I know which phone I just used, and I can see the time and the connection status together. Even with that context, if two requests overlap I can’t tell which one a reply belongs to just because it arrived last. The tool kept one current value per number.
+When I look myself, I know which phone I just used, and I can see the time and connection status together. But in the example above, if two requests for the same number overlap, the latest arrival alone does not tell me which request it answers. The lookup API kept one current value per number.
 
-If I were scheduling parallel tests with it today, **I’d give one test at a time the use of a number.** Sharing a pool of phones is useful. Sharing the same number at the same instant costs me the one assumption that made the lookup useful.
+So if I were scheduling parallel tests with it today, **I would give each number to one test at a time.** Several people can share a pool of phones. Two tests using the same number at the same instant, however, break the assumption behind keeping one latest value.
 
 I reused the web server setup when I built [a log viewer](/en/posts/log-view-system/). This time I wanted to pause the screen and still be able to read the lines that came in while I was away. On the message screen, a new value displaced the old one. For the log viewer I added a database so I could get those earlier lines back.

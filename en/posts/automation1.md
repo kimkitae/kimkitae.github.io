@@ -7,14 +7,14 @@ last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/automation1/
 translation_url: /posts/automation1/
-description: "I reopened an Android exercise I made in 2021. Its only check happened before either button was pressed."
+description: "Tap one button, then the other, and the test is done. When I reopened the example, the only place it checked the screen sat above both taps."
 categories: [Automation, Android, Appium]
 tags: [Appium]
 ---
 
 I put together a small [Appium practice project](https://github.com/kimkitae/PracticeAutomationAppiumAndroid) in 2021 to teach the basics of Android automation. I wanted a beginner to have a place to find a button, tap it and check some text on the screen.
 
-I reopened the example and counted the places where it compared text with an expected value. That didn’t take long. I found one.
+I went through the exercise looking for where it compared screen text with an expected value. The search ended almost before it began.
 
 ![What the example does. Opening view, First button, Second button](/assets/img/posts/renewal/field-dec-automation1-1-en.svg)
 
@@ -28,12 +28,12 @@ An absent button could stop the run. But suppose both taps went through and the 
 
 ## Get one expectation wrong on purpose
 
-If I were teaching this exercise now, I’d pause after the first tap. Pick the words we expect to appear and check for them. Then change the expectation to something deliberately wrong and try the very same tap.
+If I were teaching this exercise now, I’d pause right after the first tap before adding another button. Pick a practice phrase for the screen, check that it appears, then expect a deliberately wrong phrase on a second run of the same tap.
 
 ![Two runs, one button. First run · Expect the word Saved / Second run · Ask for Sent instead / The result I want · Only the second run fails](/assets/img/posts/renewal/field-automation1.en.svg)
 
 *“Saved” and “Sent” are fictional labels for the exercise. I want the second run to fail.*
 
-Two passes would send me looking for evidence that the new check ran at all. Seeing it fail in the right place once would make me much happier about the first pass.
+If both runs pass, I’d first verify that the new check actually ran. Watching it fail in the intended place once is what makes the first pass believable.
 
-I didn’t have Apple developer enrollment at the time, so I couldn’t provide an iOS sample. In the [Espresso project](/en/posts/automation2/) I made around the same time, something caught my eye before the first tap. A single exclamation mark.
+I didn’t have Apple developer enrollment at the time, so I couldn’t provide an iOS sample. Compared with the [Espresso project](/en/posts/automation2/) I made around the same time, the difference shows up before any tap. A single exclamation mark.

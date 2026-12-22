@@ -7,7 +7,7 @@ last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/log-view-system/
 translation_url: /posts/log-view-system/
-description: "Both tools put new information on a screen. The pause button made their storage needs very different."
+description: "I pause the log viewer to read one line. Two more arrive at the server while I’m reading. Where should they come from when I press play?"
 categories: [Automation, TestPlatform]
 tags: [TestPlatform]
 ---
@@ -20,7 +20,7 @@ I already had an API server. Setting up a full monitoring system felt expensive 
 
 It would have been simple to write to the database as each request arrived. I wondered what would happen to incoming requests if several tools sent a burst of logs and each had to wait on storage.
 
-I put Kafka in between and moved the work of consuming the entries to a separate process. I’ll admit I’d been looking for a chance to use Kafka, too. I hadn’t measured a slowdown in the direct approach.
+So I put Kafka in front and had a separate process consume the entries in order. I’ll admit I had also wanted a reason to try Kafka. No benchmark showed the direct write was slow enough to replace.
 
 ![The path of one log entry · API server / Storage worker / Live view](/assets/img/posts/renewal/field-dec-log-view-system-1-en.svg)
 
@@ -32,7 +32,7 @@ I kept a list of service names in Redis so I could choose a service on screen. I
 
 In a busy live view the line you want quickly scrolls away. I added a pause button. The server kept collecting logs while I read.
 
-Should pressing resume show me only what’s arriving right now? I’d lose everything that happened while I was reading. Whenever I resumed or changed the tag filter, my viewer queried the database again for the selected service.
+If resume showed only lines arriving from that moment, I would lose everything that happened while I read. So whenever I resumed or changed the tag filter, the viewer queried the database again for the selected service.
 
 ![While the viewer is paused. Display · Stop adding new lines / Server · Keep recording incoming events / Resume · Read the saved history again](/assets/img/posts/renewal/field-log-view-system.en.svg)
 
@@ -42,4 +42,4 @@ Here’s a fictional order test. I pause on the line that says “Started.” Tw
 
 If the line reappeared, at least I knew it had reached storage. I could look at delivery and filters first. [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) alone couldn’t replay a gap in the connection.
 
-On the phone dashboard, showing the latest message was enough for a quick check. In the log viewer, the moment I stopped to read an earlier line was when I needed the tool most.
+On the phone dashboard I looked at the latest message first. Imagine placing the order again because the only line you saw in this example was “Receipt failed.” The line just before it said the payment went through. Those two lines explain why I paired the pause button with a history lookup.

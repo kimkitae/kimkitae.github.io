@@ -3,7 +3,7 @@ layout: post
 title: "The file I was least willing to delete in an AI coaching system"
 author: KimKitae
 date: 2026-12-21 10:07:18 +0800
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/ax-field-notes-02-ai-coaching/
 translation_url: /posts/ax-field-notes-02-ai-coaching/
@@ -12,9 +12,9 @@ categories: [Automation, AX]
 tags: [AX, AI, coaching]
 ---
 
-If something goes wrong with an AI report, I can run the analysis again from the recording. If the recording disappears, I can’t recreate the teacher’s question or the answer a student hesitated over that day.
+Suppose the computer that recorded a lesson says the upload succeeded. Can I delete the recording on that computer now?
 
-Building an AI tool for speaking practice left me with a very specific question. When can I delete the recording on the classroom computer?
+In the AI coaching system I built, I can run the analysis again if a report turns out wrong. Lose the recording and I can’t recreate the teacher’s question or the answer a student paused to think through. I needed to know exactly which file that success message referred to.
 
 ## Two recordings of almost the same length
 
@@ -28,7 +28,7 @@ When a microphone disconnects and comes back, we keep the same recorder and swit
 
 Consider one of the cases we designed recovery around. The server saves the original. The connection drops just before the classroom computer gets the reply. A plain retry could send an entire lesson over the network twice.
 
-We made the server keep the original and record enough information to check both the size and the contents of the file it received. If the reply gets lost, the server can rebuild that receipt from the original it already holds. An exact match with the local copy lets us skip the second upload.
+The server keeps the original and records enough information to check the size and contents of the file it received. If the reply is lost, it can rebuild that receipt from the stored original. Only an exact match with the local copy skips the second upload.
 
 An old success flag without evidence of which file arrived leaves the local recording in place. I was willing to spend the extra disk space while we lacked grounds to delete it.
 
@@ -38,10 +38,8 @@ An old success flag without evidence of which file arrived leaves the local reco
 
 ## The test I keep coming back to
 
-One regression case lets the local recording grow while the upload is in progress. The server sends a perfectly valid receipt for the file we sent. Can we apply that receipt to the slightly longer file now on the computer?
+Here’s a test I added. A little more audio lands at the end of the local file while the upload is in progress. The server receives every byte I sent. Its receipt is accurate.
 
-We leave that file unconfirmed. The file I have a receipt for and the file I’m about to delete are different. The distinction between marking a lesson complete and marking a particular file complete could be a student’s last word.
+I still keep the local file. The one I’m about to delete has changed since I sent it. To answer the question I started with, I need one more detail beside the success message. Which version of the recording did the server receive?
 
 If you’ve faced a similar decision with recordings or field data, [I’d like to hear how you handled it](mailto:kimkitae@kflowlabs.com).
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*

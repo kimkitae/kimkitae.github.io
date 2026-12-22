@@ -3,7 +3,7 @@ title: "AI가 테스트폰에서 버튼을 찾아 누르기까지"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
 last_modified_at: 2026-12-22
-description: "2025년 봄, Appium MCP로 모바일 테스트를 만들며 겪은 일입니다. AI가 찾아낸 버튼을 누르려면 왜 좌표를 절반으로 줄여야 했을까요?"
+description: "2025년 5월, Appium MCP로 설정 화면의 History 아이콘을 찾았습니다. 아이폰에서는 스크린샷과 터치에 쓰는 좌표 단위가 달랐습니다."
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 translation_url: /en/posts/mobile-mcp-setup-guide/
@@ -18,7 +18,7 @@ pin: true
 
 두 번째 기능을 테스트할 때는 이런 경우까지 따져야 했습니다. 화면에서 찾은 위치가 가로 40, 세로 60인데, 실제로 터치할 좌표는 왜 20, 30일까?
 
-요즘 [Phone Harness](https://github.com/phone-harness/phone-harness)가 맥에 띄운 아이폰 화면을 읽고 조작하는 걸 보면 그때 고민했던 좌표 문제가 떠오릅니다. 두 저장소의 날짜를 나란히 놓고 보니 [Phone Harness의 첫 커밋](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)은 그로부터 14개월 뒤인 2026년 8월 7일이었습니다.
+지금 [Phone Harness](https://github.com/phone-harness/phone-harness)는 맥에 띄운 아이폰 화면을 읽고 조작합니다. 이 글을 다시 쓰면서 두 저장소의 날짜를 나란히 놓아 봤습니다. [Phone Harness의 첫 커밋](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)은 그로부터 14개월 뒤인 2026년 8월 7일이었습니다.
 
 ![2025년 5월 24일 Appium MCP 사용 기록, 5월 31일 화면 읽기와 터치 구현, 2026년 8월 7일 Phone Harness 첫 커밋](/assets/img/posts/renewal/field-dec-priority-ko.svg)
 
@@ -36,7 +36,7 @@ pin: true
 
 ## 찾은 자리를 눌렀는데 좌표는 절반이었습니다
 
-5월 31일에 [제 appium-mcp 저장소](https://github.com/kimkitae/appium-mcp)를 만들었습니다. 처음에는 Appium으로 단말을 연결하고 버튼을 누르거나 화면을 쓸어 넘기는 동작을 붙였습니다. 같은 날 [연결할 기기를 고르는 기능](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b)과 [스크린샷과 화면 구조를 함께 가져오는 기능](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb)도 넣었습니다.
+[제 appium-mcp 저장소](https://github.com/kimkitae/appium-mcp)에서 화면을 읽기 전에 먼저 할 일이 있었습니다. 테스트폰이 여러 대라면 그중 [어느 기기에 연결할지](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b)부터 정해야 했습니다. 기기를 고르고 나면 [스크린샷과 화면 구조](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb)를 같이 보고 버튼을 찾을 수 있었습니다.
 
 여기서 아이폰 좌표가 문제였습니다. 스크린샷에서는 픽셀로 위치를 재는데, 아이폰에 터치할 곳을 알려 줄 때는 포인트를 씁니다.
 
@@ -64,6 +64,6 @@ pin: true
 
 여기서 예전부터 테스트를 만들던 버릇이 나옵니다. 조회수를 읽고 조건에 맞는 영상을 골랐어도, 그냥 맨 위에 있는 영상을 눌렀어도 화면은 똑같습니다.
 
-2025년 5월에도 테스트 전체를 AI에게 맡기지는 않았습니다. 화면에서 버튼을 찾고 누르는 일은 맡길 수 있게 만들었어도, 어떤 화면을 줘야 실수를 잡아낼 수 있을지는 제가 정해야 했습니다.
+2025년 5월에도 테스트 전체를 AI에게 맡기지는 않았습니다. 화면에서 요소를 찾아 누르는 일은 도구가 해도, 어떤 값을 화면에 두고 무엇이 되어야 통과인지는 제가 정했습니다.
 
-그래서 이 장면으로 테스트를 하나만 만든다면, 첫 번째 영상의 조회수를 210만에서 80만으로 낮추겠습니다. 두 번째는 160만 그대로 두고요. **이제는 두 번째 영상이 열려야 합니다.** 맨 위만 누르는 방식은 여기서 걸립니다.
+그래서 이 장면으로 테스트를 하나만 만든다면, 첫 번째 영상의 조회수를 210만에서 80만으로 낮추겠습니다. 두 번째는 160만 그대로 두고요. **이제는 두 번째 영상이 열려야 통과입니다.** 맨 위만 누르는 방식은 여기서 걸립니다.

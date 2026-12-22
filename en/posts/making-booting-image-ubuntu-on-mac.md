@@ -12,26 +12,26 @@ categories: [server]
 tags: [ubuntu]
 ---
 
-I needed to install Ubuntu on an LG Gram. The computer I had for making the boot drive was a Mac. My 2024 notes include a picture of the USB drive being erased in Disk Utility. A little further down I’d recorded an error about the device being busy.
+I needed to install Ubuntu on an LG Gram, and the machine I used to prepare the boot USB was a Mac. In my 2024 notes, a screenshot of the drive being erased in Disk Utility comes first. A little further down, I had written down an error saying the USB was busy. An empty drive, and still the Mac said it was in use.
 
 ## How can an empty drive be busy?
 
 I downloaded the [Ubuntu installation image](https://ubuntu.com/download), prepared the USB drive in Disk Utility and converted the image to the form I used for writing it on the Mac.
 
-A drive can be empty while the Mac still has its volume mounted. That’s why the note about a busy device sits next to the step for unmounting it.
+Erasing the drive does not mean the Mac has let go of its volume. The drive can be empty while the Mac still keeps that volume mounted, which is why the busy error sits next to the step for unmounting it.
 
 ![One drive, three actions. Erase, Unmount, Eject](/assets/img/posts/renewal/field-dec-making-booting-image-ubuntu-on-mac-1-en.svg)
 
 *Three actions from my notes. The last two belong on opposite sides of the write.*
 
-I unmounted the volume before writing the image and ejected the drive afterwards. I allowed tens of minutes for the write in my old notes. I wouldn’t use that number to predict how long another drive will take.
+I unmounted the volume before writing the image and ejected the drive only after the write finished. My notes say the write took tens of minutes. I would not use that number to guess how long a different USB drive will take.
 
 ## The part of my notes I wouldn’t copy
 
-My old example included a disk number. I have no idea which disk that number would identify on another Mac. Writing the image erases existing contents on the target. I’d compare the disk list before and after plugging in the drive and check its capacity. If I couldn’t identify the target confidently, I’d stop there.
+My old example recorded the disk number I used. That number could point to a different disk on another Mac. Writing the image wipes whatever is already on the target, so today I would compare the disk list and capacity before and after plugging in the USB drive. If I could not identify the target with confidence, I would stop there.
 
 ![Where the work changes hands. Preparation · Check the image on the Mac / Before writing · Compare disks before and after / Final check · Look for setup on the LG Gram](/assets/img/posts/renewal/field-making-booting-image-ubuntu-on-mac.en.svg)
 
 *The write takes place on the Mac. The boot check belongs on the LG Gram.*
 
-If I documented the job again, I’d add one last photo. A picture of the Gram reading that USB drive and opening the installer would tell me more next time than a picture of the Mac finishing the write.
+If I wrote this job up again, I would finish with a photo of the LG Gram reading the USB drive and opening the installer. A photo of the Mac finishing the write would tell me less the next time I do this.
