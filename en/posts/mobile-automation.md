@@ -1,45 +1,51 @@
 ---
 layout: post
-title: "I spent years getting phones to tap through an app. Then I started taking taps out."
+title: "I switched tools for faster feedback and ended up with fewer people who could fix a test"
 author: KimKitae
 date: 2024-07-28 11:42:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/mobile-automation/
 translation_url: /posts/mobile-automation/
-description: "Moving from Appium to native tools and Katalon changed what I wanted a single failed test to tell me."
+description: "The harder part of scaling mobile testing was finding a way for the people who knew the scenarios to keep them up to date every week."
 categories: [Automation, Testing]
 tags: [Testing, Appium, Espresso]
 ---
 
-In 2014, getting one Android phone to run reliably was a project in itself. I was new to Appium and there was little material available in Korean. Eventually I went from controlling one phone to running several in parallel, collecting the results and feeding them into the release process.
+A test stops because it can’t find a button. I check the app. The button works. Someone changed the identifier during development. I update the test and run it again. Only now do I get to find out whether the feature I wanted to check works.
 
-Once I could make the phones tap through more screens more often, I found myself asking the opposite question. How many of those taps did this test actually need?
+I went through this repeatedly in commerce QA in 2018. Jenkins connected our builds and tests, and I used Appium to run both Android and iOS scenarios.
 
-## When would I find out that a button had changed?
+## I used to be happy to get one phone working
 
-In 2018 I was working in commerce QA, using Appium on Android and iOS with Jenkins connecting builds and tests. Missing or changed element identifiers repeatedly stopped tests before they reached the feature I wanted to check.
+When I first picked up [Appium](/en/posts/automation1/) in 2014, there was little material available in Korean. It took me quite a while to get one Android phone running reliably on my own. Eventually I had four or more devices running at once and a reporting system that brought their results together for a release.
 
-I moved to Espresso on Android and XCUITest on iOS. On Android, a test that referenced an app resource directly could fail to build when that resource disappeared. On iOS, the test looking up an accessibility identifier by name still had to run before I could see the failure. I’d switched tools on both platforms, but the earlier warning I wanted came from how each test referred to the button.
+I’d put all that effort into running devices in parallel. One change to a shared button could still leave me waiting for another run before I had a useful result. I wanted an earlier warning.
 
-Later I wanted more people to be able to write scenarios. I adopted Katalon and grouped interactions by screen so the person writing a scenario didn’t have to work out how to find each button all over again.
+![How the work changed from running devices together to checking the app build and sharing scenario writing](/assets/img/posts/renewal/field-dec-mobile-steps-en.svg)
 
-## How many screens does it take to check a discount?
+*The constraint I was trying to solve changed with each decision.*
 
-In 2024 I wrote about using an API to prepare the starting state and narrowing the interaction I checked on screen. Here’s the example I’d use today.
+## Weekly releases meant weekly maintenance
 
-Imagine a ₩10,000 order. Applying a 10% coupon should put ₩9,000 on the screen. If every run starts with a product search, a change to the search box could leave us with no evidence about the discount display that day.
+I moved to Espresso on Android and XCUITest on iOS. On Android, when a test referenced an app resource directly, removing that resource could break the build. On iOS I still had to run the parts that looked up elements by name.
 
-For this check I’d prepare the order just before the coupon is applied. I’d tap once on the screen. Checking both the amount recorded by the server and the amount on the display would let me distinguish a discount that was never calculated from one the screen failed to show.
+We went from releasing every other week to releasing weekly during that period. Several things changed at once, and we didn’t measure the effect of the switch in isolation. It also meant keeping tests in step with development every week. The people who could do that had to have access to the app source and be comfortable with the development tools for each platform.
 
-![A proposed test separates order setup, a coupon tap and result checks](/assets/img/posts/renewal/mobile-automation.svg)
+Someone who knew exactly which condition a scenario needed might still have trouble adding it themselves. That put a limit on how far we could extend coverage.
 
-*I kept the coupon tap. A separate test still has to cover finding the product and creating the order.*
+I chose Katalon next. I grouped common interactions by screen so people writing scenarios could pick them up and combine them. Katalon was built on Appium, and I was able to move the existing automation over in a month. All that time wrestling with Appium came in handy again.
 
-## The work I still owe
+## Skipping a few screens
 
-A prepared order tells me nothing about whether a shopper could have created it. I’d keep a journey that runs from search through ordering, too.
+Later I built a separate API server to prepare test data. I wanted fewer tests to need repairs every time a button changed.
 
-When I’m deciding whether to split a long test, I pick a button somewhere in the middle. If it breaks tomorrow, am I comfortable making a release decision without knowing whether the feature behind it still works? If that gives me pause, I have a reason to check the two features separately.
+Imagine checking the display of a 10% discount on a ₩10,000 order. If I can prepare the order just before the coupon tap, I can still check that the screen shows ₩9,000 on the day someone changes the search box.
 
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+![An example test prepares an order, applies a coupon, compares the displayed and saved totals, then cleans up](/assets/img/posts/renewal/mobile-automation.svg)
+
+*This example checks the coupon. Finding a product and creating the order still need their own test.*
+
+I also experimented with using GPT to repair tests after a screen changed and to draft new tests from existing scenarios. That leaves me with another check. If a model repairs a missing button reference, did it find the particular coupon button I meant to tap?
+
+When I need to know whether someone can get from search to checkout, the prepared order is useless to me. Two things I might casually call an order test need two different starting points.
