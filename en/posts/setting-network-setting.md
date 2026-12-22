@@ -1,35 +1,37 @@
 ---
 layout: post
-title: "Why I open a second terminal before changing a server address"
+title: "Ubuntu could see the network interface. It had no address."
 author: KimKitae
 date: 2024-10-28 12:00:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/setting-network-setting/
 translation_url: /posts/setting-network-setting/
-description: "Revisiting my Ubuntu networking notes made me work backward from the connection I’ll need after the change."
+description: "My old networking notes contained two ways to ask for an address. I had to read them again to see why I’d kept both."
 categories: [server]
 tags: [ubuntu]
 ---
 
-There’s an odd dependency in changing a server address remotely. The very connection I use to make the change depends on the settings I’m editing. If it breaks, I may lose the place from which I meant to undo the change.
+Under the first screen in my Ubuntu networking notes I wrote that no IP address had been assigned yet. I could see the interface I wanted in the device list. I knew its name but had no address to use to reach the server.
 
-I used to describe wired and wireless setup, then automatic and fixed addresses. Now I’d decide what I want to see in a second terminal before entering an address.
+## Why DHCP appeared twice
 
-## A route back
+One section described requesting an address directly on the running machine. The other used Netplan, Ubuntu’s network configuration tool, to specify that the interface should obtain an address automatically.
 
-I’d first check the actual network interface name on the server. A name from an example might refer to nothing on my machine. I’d save the old settings and confirm that I can reach a console if I lose remote access.
+Both can leave an address on the screen. Send somebody a picture of that screen and they’d have a hard time telling which job I’d done. The difference matters when the machine starts again.
 
-Then I’d use [Netplan](https://netplan.readthedocs.io/en/stable/netplan-yaml/) to try the change for a limited time. The trial is designed to revert an unconfirmed change. I’d still want a separate route back to the machine.
+![Three jobs in my notes. Connect now, Next startup, Fixed address](/assets/img/posts/renewal/field-dec-setting-network-setting-1-en.svg)
+
+*I’d record how the interface was configured alongside the address it received.*
+
+I also spotted a mistake in the older wireless example. I’d nested the device name one level too deep. In [Netplan’s wireless configuration](https://netplan.readthedocs.io/en/stable/netplan-yaml/), the actual interface belongs directly in the list of wireless devices, with the networks underneath it. I’d check the local device list before copying any name from an example.
+
+## If the server is somewhere else
+
+Today I’d open a second terminal before confirming a remote change. I’d keep the original settings, arrange console access in case the connection drops and try the change with a time limit.
 
 ![Before confirming the change. Current session · Keep a way back to the console / Trial settings · Check within the time limit / Fresh session · Connect to the intended address](/assets/img/posts/renewal/field-setting-network-setting.en.svg)
 
-*I’d check that a new connection can start before closing the existing one.*
+*How I’d check that I could start a fresh connection to the changed address.*
 
-## What an open terminal can’t tell me
-
-Text can still appear in an old session without telling me whether the next person can reach the new address. I’d open a fresh connection using the address we intend to use and make sure I’ve reached the right server. If we usually connect by name, I’d try that name too.
-
-My finish line is simple. I can close the window in front of me and still get back to the same machine to carry on working.
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+Being able to type in the window I already have tells me that connection is alive. To see whether I can come back later I need to connect from another window using the usual name or address. That’s the extra line I’d put under my first screenshot now.

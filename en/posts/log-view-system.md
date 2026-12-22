@@ -1,35 +1,45 @@
 ---
 layout: post
-title: "I paused my log viewer. The server kept writing."
+title: "I reused my test-phone server to build a log viewer"
 author: KimKitae
 date: 2024-09-15 12:00:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/log-view-system/
 translation_url: /posts/log-view-system/
-description: "A small viewer for automation logs taught me to ask where a missing line should reappear."
+description: "Both tools put new information on a screen. The pause button made their storage needs very different."
 categories: [Automation, TestPlatform]
 tags: [TestPlatform]
 ---
 
-With several automation tools running, I often wanted a single line. Where had that last run stopped? A full monitoring stack felt like a lot to bring in for that question, so I built a small log viewer.
+I reused the web server setup from [my test-phone dashboard](/en/posts/sms-management-system/) for a second tool. This time I wanted to see the logs from the automation tools I was running.
 
-The best way to explain it is the pause button. Freeze a fast-moving screen for a moment. Where do the lines that arrive in the meantime go?
+I already had an API server. Setting up a full monitoring system felt expensive for the few lines I wanted to read, so I added a way to receive logs to the server I had.
 
-## What survives a pause
+## My first plan was a direct write
 
-My viewer stored each entry before sending it out live. Pausing stopped the screen from adding lines. The server kept saving them. Resuming queried the stored history.
+It would have been simple to write to the database as each request arrived. I wondered what would happen to incoming requests if several tools sent a burst of logs and each had to wait on storage.
+
+I put Kafka in between and moved the work of consuming the entries to a separate process. I’ll admit I’d been looking for a chance to use Kafka, too. I hadn’t measured a slowdown in the direct approach.
+
+![The path of one log entry · API server / Storage worker / Live view](/assets/img/posts/renewal/field-dec-log-view-system-1-en.svg)
+
+*In my viewer, an entry went into storage before I sent it to a live screen.*
+
+I kept a list of service names in Redis so I could choose a service on screen. I saved entries in MariaDB and used Redis Pub/Sub for live delivery. That order gave me somewhere to look when a line went missing.
+
+## Hold on, I was reading that
+
+In a busy live view the line you want quickly scrolls away. I added a pause button. The server kept collecting logs while I read.
+
+Should pressing resume show me only what’s arriving right now? I’d lose everything that happened while I was reading. Whenever I resumed or changed the tag filter, my viewer queried the database again for the selected service.
 
 ![While the viewer is paused. Display · Stop adding new lines / Server · Keep recording incoming events / Resume · Read the saved history again](/assets/img/posts/renewal/field-log-view-system.en.svg)
 
-*The source of the lines after a pause was the history store. The frozen screen didn’t have to hold every entry.*
+*When I resumed, stored history filled in what had passed while the screen was paused.*
 
-That order helps me investigate a missing line. If it appears in a later query, I know it reached storage. I’d look at live delivery and display filters first. If it’s missing from history too, I’d work back through ingestion and storage. [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), which I used for live delivery, can’t replay a gap in a subscription.
+Here’s a fictional order test. I pause on the line that says “Started.” Two more entries arrive and go into storage, “Payment complete” and “Receipt failed.” On resume, both come back from history. Selecting the receipt tag queries that history again and leaves me with just the last line.
 
-## Why a small viewer had Kafka in it
+If the line reappeared, at least I knew it had reached storage. I could look at delivery and filters first. [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) alone couldn’t replay a gap in the connection.
 
-I’d considered writing directly to storage in the server handling requests. I was worried that a burst of logs would leave incoming requests waiting on writes. I put Kafka in between and moved storage and delivery to a separate worker. I’d also been curious about Kafka and wanted to try it on a real project.
-
-Today I’d ask how much delay we could tolerate at the busiest moment. For a small stream with a single consumer, an extra system to operate might cost more than it earns. What I’d keep is a clear answer to where the missing lines will come from when I press resume.
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+On the phone dashboard, showing the latest message was enough for a quick check. In the log viewer, the moment I stopped to read an earlier line was when I needed the tool most.

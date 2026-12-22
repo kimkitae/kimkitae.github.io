@@ -1,35 +1,39 @@
 ---
 layout: post
-title: "The AI said it turned notifications off. Which ones?"
+title: "Why my first Mobile MCP example asked for a list of devices"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/mobile-mcp-setup-guide/
 translation_url: /posts/mobile-mcp-setup-guide/
-description: "A fictional settings screen shows what I’d keep from a Mobile MCP exploration for the next release."
+description: "In my guide to connecting Cursor and Claude Desktop to a phone, I started by asking which device the assistant could see."
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 ---
 
-“Turn off notifications.” It’s a reasonable request for an assistant that can operate a phone. Would I want that sentence running as a test before every release?
+“Show me the available mobile devices and simulators.”
 
-After writing about connecting development tools to a phone through [Mobile MCP](https://github.com/mobile-next/mobile-mcp), I sketched a fictional app to think through that question. This is a thought experiment, not a device run.
+That was my first example in a 2025 guide to [Mobile MCP](https://github.com/mobile-next/mobile-mcp). Opening an app and tapping a button would probably have made a livelier demonstration. Imagine an Android phone on the desk and an iPhone simulator open on the Mac. Both have a Settings app. “I opened Settings” wouldn’t even tell me whether the client could see the device I had in mind.
 
-## One request, two quite different outcomes
+## Where would I look for evidence of a connection?
 
-Inside the app there’s a switch for marketing notifications. In the phone’s settings there’s a switch that blocks every notification from the app. Either path could earn the reply “I turned notifications off.” For someone who wanted the first change, the second also cuts off order updates.
+I described configuring Cursor and Claude Desktop and restarting each client. The next examples picked a simulator from the list, opened Settings and asked for a screenshot together with a list of the elements on screen.
 
-The same answer twice still wouldn’t tell me which switch moved. A short request is handy while finding my way around a screen. Its ambiguity bothers me once I want to keep the check.
+![The first exercise · Device list / Settings / Inspection](/assets/img/posts/renewal/field-dec-mobile-mcp-setup-guide-1-en.svg)
+
+*Examples from the guide. These are instructions, not a record of a device run.*
+
+There’s a useful reason to ask for both views. Suppose I can see two switches in the screenshot but both appear in the list as “Notifications.” How should I describe the one I want to tap? Finding the screen can still leave the next instruction ambiguous.
+
+## What survives the tap?
+
+When I reopened [my old Appium exercise](/en/posts/automation1/), I found a check of the opening greeting and no check of the result after tapping two different buttons. I can easily make the same omission in natural language.
+
+Say I want to turn off marketing alerts. Switching off that preference inside the app and blocking every notification from the app in the phone settings could both earn the reply “Notifications are off.”
 
 ![A notification preference. Explore · Find the setting inside the app / Check · Which switch changed? / Reopen · Did the choice stick?](/assets/img/posts/renewal/field-mobile-mcp-setup-guide.en.svg)
 
-*I’d record both the screen the assistant used and the preference I found after reopening it.*
+*In this fictional app I’d reopen the screen and make sure order notifications stayed on.*
 
-## What the next person should be able to check
-
-I’d start with marketing notifications enabled on a test account. I’d switch off just that preference inside the app, reopen the screen and inspect it. If order updates were on at the start, I’d check that they were still on.
-
-Now I can see what the original request left out. I’d described the change I wanted and said nothing about what had to stay the same. I’d keep both outcomes in the test for the next release.
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+If I wanted to reuse the example at the next release, I’d save two pictures next to the original request. One would show which setting I used on which device. The second would show that only marketing alerts were off when I came back.

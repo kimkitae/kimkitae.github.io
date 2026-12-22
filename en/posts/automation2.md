@@ -1,33 +1,39 @@
 ---
 layout: post
-title: "The screen I’d add to my Espresso exercise"
+title: "I found an extra exclamation mark in my Espresso exercise"
 author: KimKitae
 date: 2021-01-16 00:34:00 +0800
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/automation2/
 translation_url: /posts/automation2/
-description: "A test can pass for the wrong reason when the expected result is already there before the first tap."
+description: "I put the greeting in my Android layout next to the one I’d told the test to expect."
 categories: [Automation, Android, Espresso]
 tags: [Espresso]
 ---
 
-I built a small [Espresso practice project](https://github.com/kimkitae/PracticeAutomationEspressoAndroid) for Android. Find an element, tap it and check the result. If I were walking someone through it again, I’d spend more time on one extra screen, the one just before the tap.
+I opened two files from the [Espresso example](https://github.com/kimkitae/PracticeAutomationEspressoAndroid) I built for Android practice. The layout went on one side of my screen and the test on the other.
 
-## When the answer is already on the screen
+The greeting I’d put on the opening screen was “Hello World”. The test was waiting for “Hello World!”
 
-Imagine a settings page where the test taps a notification switch and looks for “On.” Yesterday’s choice survived the last run. Today the switch starts on.
+![One character on the first screen. Layout, Test, Difference](/assets/img/posts/renewal/field-dec-automation2-1-en.svg)
 
-A misplaced tap that leaves the switch alone could pass the final check. A perfectly aimed tap would turn it off and fail. One starting condition would reward the mistake and penalize the correct interaction.
+*The strings come from the public exercise. I reconstructed the layout for this comparison.*
 
-![A setting that has to change. Before the tap · Confirm the setting is off / Action · Tap the setting once / After the tap · Confirm the setting is on](/assets/img/posts/renewal/field-automation2.en.svg)
+## We haven’t tapped anything yet
 
-*This fictional setting makes the initial screen part of the test.*
+The name the test used for the first button differed from the one in the layout too. I compared files in the repository for this revision. I haven’t established how far the exercise runs on a device today.
 
-## Two kinds of preparation
+What interaction did I want to demonstrate? The first button changes the result text. The second takes what you typed in the input field and displays it in the result area.
 
-The project assumes Android Studio, the SDK and an emulator. I didn’t have Apple developer enrollment at the time, so there’s no iOS example. Check Gradle and SDK versions if you build it today.
+![Where to look after each tap. First button, Input field, Second button](/assets/img/posts/renewal/field-dec-automation2-2-en.svg)
 
-Once the build is ready, I’d check the state of the installed app. If notifications are already on, that’s the first finding to report. I don’t want to file a defect against a switch I haven’t properly exercised yet.
+*The first result is translated from Korean. “Good morning” is an example input.*
 
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+For the second check I’d type something the result area doesn’t already say. If “Good morning” is already there, a button that does nothing can leave me with the exact final screen I wanted.
+
+## The two exercises side by side
+
+In the [Appium exercise](/en/posts/automation1/) I introduced the same day, I tapped twice without checking the results. Here I’d have to agree on the opening text first.
+
+Next time I’d start with two lines on paper. What should I see at the beginning? What should I see only because I tapped? I’d include the punctuation this time.

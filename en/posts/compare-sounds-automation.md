@@ -1,37 +1,37 @@
 ---
 layout: post
-title: "I found the notification sound over the TV. What had passed?"
+title: "I tested an app chime with the TV on at home"
 author: KimKitae
 date: 2024-08-01 14:00:00 +0900
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/compare-sounds-automation/
 translation_url: /posts/compare-sounds-automation/
-description: "An audio match made me reconsider how much a mobile test could claim about a listener’s experience."
+description: "I recorded the part of an Appium scenario where a notification should sound and compared it with a reference clip."
 categories: [Automation, Testing]
 tags: [Testing, Automation]
 ---
 
-The notification sound matched even with a television playing and my family talking in the background. That was one observation from my experiment with audio fingerprints. Reading it again, the part that matters most to me is where I made it.
+The TV was on and my family was talking. Both made it into the recording. When I compared the file with the reference, it still matched the notification I was looking for. I was pleased enough with that result to write it down in 2024.
 
-## An action that leaves no trace on screen
+## I thought of the apps that recognise songs
 
-If a label changes after a tap, I can compare two screens. A chime comes and goes. I compared a reference sound with the audio in a recording instead.
+Play a few seconds of music and an app tells you the song. In my case I already knew the answer. I needed to know whether a particular sound played at a particular point in a test.
 
-Suppose the test reports no match. The app may have stayed silent. A video with no audio at all could give me the same result. A beautifully captured screen tells me very little about whether I captured any sound.
+I registered the reference sound first. Then I used Appium to get to the right screen and started recording just before the expected chime. Once that part of the scenario was over, I stopped recording, brought the file back from the device and extracted the audio.
+
+![The two files in one check · Before the run / During the run / Comparison](/assets/img/posts/renewal/field-dec-compare-sounds-automation-1-en.svg)
+
+*Even on a long run I cared about a short window around the notification.*
+
+I used audio fingerprinting to compare the sounds. My earlier post linked a different project with the same name. [This Dejavu project](https://github.com/worldveil/dejavu) is the one for audio.
+
+## What I can miss when I open a video
+
+A clean recording of the screen transition can look convincing. But [one common Android screen recording method](https://developer.android.com/tools/adb#screenrecord) leaves out audio. Nothing I do to a silent video track can tell me whether the app was quiet at the time.
 
 ![Three questions about a sound. Recording · Could this file capture audio? / Recognition · Can I rule out a different chime? / Scope · What does the result establish?](/assets/img/posts/renewal/field-compare-sounds-automation.en.svg)
 
-*I’d check the recording itself before comparing chimes.*
+*I’d check for an audio track before trying to recognise a chime.*
 
-## What I’d record next
-
-I’d go back to the same room and record the TV and conversation with the target chime turned off. Then I’d play a different notification of similar length. If either file produced a match, I’d have to reconsider what that first success meant.
-
-Those are controls I’d add today. The original observation can’t tell me how accurate the check would be on other devices or in other rooms.
-
-I’d keep the wording of the report narrow. “The target sound was detected in the recording.” Whether somebody saw the notification or the underlying task finished would need evidence of its own.
-
-*One correction to my earlier notes. I linked a different project with the same name. The audio fingerprinting project is [this version of Dejavu](https://github.com/worldveil/dejavu).*
-
-*Revised on December 21, 2026 to revisit the decisions behind the work. The original publication date is unchanged.*
+I’d add one more recording to that experiment at home. Leave the TV on and turn off just the app chime. I wrote down that the tool found the sound when it was there. My notes don’t tell me whether it would also have claimed a match when it wasn’t.
