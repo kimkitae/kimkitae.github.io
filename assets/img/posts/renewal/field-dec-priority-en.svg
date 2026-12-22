@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="392" viewBox="0 0 720 392" role="img" aria-labelledby="title" lang="en">
+<title id="title">I added screen inspection and taps · 14 months later · First Phone Harness commit</title>
+<rect width="720" height="392" rx="22" fill="#f0f7f6"/>
+<path d="M50 50V151" stroke="#087065" stroke-width="4"/>
+<path d="M50 155V319" stroke="#698481" stroke-dasharray="6 8" stroke-width="4"/>
+<g fill="#087065"><circle cx="50" cy="50" r="9"/><circle cx="50" cy="151" r="11"/></g>
+<circle cx="50" cy="319" r="9" stroke="#465975" stroke-width="4" fill="#f0f7f6"/>
+<g font-family="Arial, Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="#112e34">
+<text x="86" y="53" fill="#086259" font-weight="bold" font-size="25">MAY 24, 2025</text>
+<text x="86" y="94" font-size="29">I wrote about using Appium MCP in QA</text>
+<text x="86" y="154" fill="#086259" font-weight="bold" font-size="25">MAY 31, 2025</text>
+<text x="86" y="196" font-weight="bold" font-size="30">I added screen inspection and taps</text>
+<rect x="85" y="224" width="240" height="48" rx="12" fill="#09584f"/>
+<text x="205" y="257" font-size="26" font-weight="bold" text-anchor="middle" fill="white">14 months later</text>
+<text x="86" y="321" fill="#465975" font-weight="bold" font-size="25">AUG 7, 2026  ·  UTC</text>
+<text x="86" y="361" font-size="29">First Phone Harness commit</text>
+</g></svg>

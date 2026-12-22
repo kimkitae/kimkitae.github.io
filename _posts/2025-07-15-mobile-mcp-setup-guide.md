@@ -1,20 +1,26 @@
 ---
-title: "폰 하네스를 보고 2025년에 만든 Appium MCP를 다시 열었습니다"
+title: "폰 하네스 첫 커밋 14개월 전, 저는 이미 AI로 폰을 조작하고 있었습니다"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
 last_modified_at: 2026-12-22
-description: "2025년 5월, 저는 AI에게 설정 화면의 History 아이콘을 찾아 달라고 부탁하고 있었습니다. 그해 6월에는 화면에서 찾은 위치를 제대로 누르려고 좌표를 고치고 있었습니다."
+description: "2025년 5월, 모바일 테스트를 짜다가 Appium MCP로 AI가 화면을 보고 직접 누를 수 있게 만들었습니다. 당시 AI에게 하던 부탁 중 하나가 설정 화면의 History 아이콘을 찾아 달라는 거였습니다."
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 translation_url: /en/posts/mobile-mcp-setup-guide/
 pin: true
 ---
 
-요즘 [Phone Harness](https://github.com/phone-harness/phone-harness)를 보니 맥에 미러링한 아이폰 화면에서 AI가 글자를 찾아 누르더군요. 그걸 보고 작년에 제가 AI에게 어떤 부탁을 했는지 찾아봤습니다.
+[2025년 5월 31일, 제 Appium MCP에 기능 두 가지를 넣었습니다.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) AI가 폰의 스크린샷과 화면 구조를 한꺼번에 받아 보고, 누를 곳을 정하면 그 좌표로 폰을 터치할 수 있게 했습니다.
+
+요즘 [Phone Harness](https://github.com/phone-harness/phone-harness)가 맥에 띄운 아이폰 화면을 읽고 조작하는 걸 보면서 날짜를 한번 비교해 봤습니다. [Phone Harness의 첫 커밋은 2026년 8월 7일](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)입니다. **저는 그보다 14개월 먼저, 모바일 테스트를 짜면서 같은 아이디어를 구현해 쓰고 있었습니다.**
+
+![2025년 5월 24일 Appium MCP 사용 기록, 5월 31일 화면 읽기와 터치 구현, 2026년 8월 7일 Phone Harness 첫 커밋](/assets/img/posts/renewal/field-dec-priority-ko.svg)
+
+그때 제가 AI에게 시키던 일은 이 정도였습니다.
 
 > 사용자 설정 화면에서 History 아이콘을 찾아 Locator를 생성해줘
 
-[2025년 5월 24일에 제가 LinkedIn에 적어 둔 문장](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7)입니다. 당시 저는 이미 모바일 테스트를 작성하면서 Appium MCP를 쓰고 있었습니다.
+저장소를 만들기 일주일 전인 [2025년 5월 24일에 제가 LinkedIn에 올린 글](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7)에서 가져온 문장입니다.
 
 ## 버튼 하나 찾는 데 왜 AI까지 썼을까
 
@@ -30,9 +36,9 @@ pin: true
 
 ## 찾은 자리를 눌렀는데 좌표는 절반이었습니다
 
-그 글을 올리고 일주일 뒤인 5월 31일에 [제 appium-mcp 저장소](https://github.com/kimkitae/appium-mcp)를 만들었습니다. 처음에는 Appium으로 단말을 연결하고 버튼을 누르거나 화면을 쓸어 넘기는 동작을 붙였습니다. 같은 날 [연결할 기기를 고르는 기능](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b)과 [스크린샷과 화면 구조를 함께 가져오는 기능](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb)도 넣었습니다.
+5월 31일에 [제 appium-mcp 저장소](https://github.com/kimkitae/appium-mcp)를 만들었습니다. 처음에는 Appium으로 단말을 연결하고 버튼을 누르거나 화면을 쓸어 넘기는 동작을 붙였습니다. 같은 날 [연결할 기기를 고르는 기능](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b)과 [스크린샷과 화면 구조를 함께 가져오는 기능](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb)도 넣었습니다.
 
-제가 보고 있는 화면에서 버튼을 찾았다면 이제 그 자리를 누르면 됩니다. 스크린샷에서 잰 거리와 아이폰이 터치 위치를 받아들이는 단위가 달랐습니다.
+여기서 아이폰 좌표가 문제였습니다. 스크린샷에서는 픽셀로 위치를 재는데, 아이폰에 터치할 곳을 알려 줄 때는 포인트를 씁니다.
 
 [6월 11일에 남긴 테스트](https://github.com/kimkitae/appium-mcp/pull/46)를 보면 화면 배율이 2배일 때 가로 40, 세로 60인 지점을 누르라고 했을 때, 실제 터치를 전달하는 쪽에 **가로 20, 세로 30**이 넘어가야 통과합니다. 손가락으로 쓸어 넘기는 동작은 출발점과 도착점을 모두 맞춰야 했습니다.
 
@@ -44,7 +50,7 @@ pin: true
 
 [이튿날에는 화면 요소 목록과 이미지도 더 작게](https://github.com/kimkitae/appium-mcp/commit/9c48d2b22ad9e140d3093cf4f402e79913160e0b) 만들었습니다. 처음에는 화면을 통째로 가져오는 기능부터 만들었는데, 연말에는 텍스트 목록만 보고도 찾을 수 있는 버튼에 매번 이미지가 필요한지 따지고 있었습니다.
 
-## 42초짜리 영상에서 제가 멈춰 본 장면
+## 13초에서 멈춰 보면, 테스트 하나가 더 보입니다
 
 이 글을 처음 올린 2025년 7월에는 [Mobile Next의 Mobile MCP](https://github.com/mobile-next/mobile-mcp)를 Cursor와 Claude Desktop에 연결하는 방법을 소개했습니다. 제 저장소에도 이 프로젝트를 바탕으로 작업한 부분이 있습니다. 아래는 두 저장소에 링크된 **Mobile Next의 공개 시연 영상**입니다.
 
@@ -58,6 +64,6 @@ pin: true
 
 여기서 예전부터 테스트를 만들던 버릇이 나옵니다. 조회수를 읽고 조건에 맞는 영상을 골랐어도, 그냥 맨 위에 있는 영상을 눌렀어도 화면은 똑같습니다.
 
-제가 이걸 테스트로 남긴다면 첫 번째 영상의 조회수만 80만 회로 바꿔 보겠습니다. 두 번째는 그대로 160만 회로 두고요. **이제는 두 번째 영상이 열려야 합니다.**
+2025년 5월에도 테스트 전체를 AI에게 맡기지는 않았습니다. 화면에서 버튼을 찾고 누르는 일은 맡길 수 있게 만들었어도, 어떤 화면을 줘야 실수를 잡아낼 수 있을지는 제가 정해야 했습니다.
 
-2025년 5월에도 전체 테스트를 AI에게 맡기지는 않았습니다. History 아이콘을 다시 찾는 일은 도구에 많이 맡겼습니다. 대신 이렇게 숫자 하나만 바꿔서, 우연히 맞은 테스트를 가려낼 방법을 궁리하는 건 여전히 제가 좋아하는 일입니다.
+그래서 이 장면으로 테스트를 하나만 만든다면, 첫 번째 영상의 조회수를 210만에서 80만으로 낮추겠습니다. 두 번째는 160만 그대로 두고요. **이제는 두 번째 영상이 열려야 합니다.** 맨 위만 누르는 방식은 여기서 걸립니다.
