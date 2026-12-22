@@ -1,28 +1,28 @@
 ---
 layout: post
-title: "I built AI phone control into Appium MCP 14 months before the first Phone Harness commit"
+title: "How I got AI to find and tap a button on a test phone"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
 last_modified_at: 2026-12-22
 lang: en
 permalink: /en/posts/mobile-mcp-setup-guide/
 translation_url: /posts/mobile-mcp-setup-guide/
-description: "In May 2025, I gave an AI assistant a way to inspect a phone screen and tap what it found. I was writing mobile tests and wanted help finding a History icon."
+description: "In the spring of 2025, I was writing mobile tests with Appium MCP. Why did I sometimes have to halve the coordinates to tap a button the assistant had found?"
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 ---
 
-[On May 31, 2025, I added two tools to my Appium MCP project.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) One let an AI assistant see a screenshot alongside the structure of the screen. The other let it tap the phone at coordinates it picked.
-
-Watching [Phone Harness](https://github.com/phone-harness/phone-harness) read and control an iPhone mirrored to a Mac, I got curious about the dates. [The first Phone Harness commit landed on August 7, 2026.](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d) **I’d already built and used that idea in my mobile QA work 14 months earlier.**
-
-![I wrote about using Appium MCP on May 24, 2025 and implemented screen inspection and taps on May 31. The first Phone Harness commit came on August 7, 2026.](/assets/img/posts/renewal/field-dec-priority-en.svg)
-
-Here’s the sort of thing I was asking the assistant to do back then.
-
 > Find the History icon on the user settings screen and create a locator for it.
 
-That’s my translation of a line from [my LinkedIn post on May 24, 2025](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7), a week before I started the repository.
+That’s my translation of a line from [my LinkedIn post on May 24, 2025](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7). I was using Appium MCP to write mobile tests at the time.
+
+[A week later, on May 31, I added two tools to my Appium MCP project.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) One let the assistant inspect a screenshot alongside the structure of the screen. The other let it tap the phone at coordinates it picked.
+
+One of the cases I had to account for when testing that second tool still makes a good puzzle. If the button is 40 pixels across and 60 down in the screenshot, why would I send a tap to 20, 30?
+
+Watching [Phone Harness](https://github.com/phone-harness/phone-harness) control an iPhone mirrored to a Mac brought that coordinate problem back to mind. When I put the two project histories side by side, I found that [the first Phone Harness commit](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d) came 14 months later, on August 7, 2026.
+
+![I wrote about using Appium MCP on May 24, 2025 and implemented screen inspection and taps on May 31. The first Phone Harness commit came on August 7, 2026.](/assets/img/posts/renewal/field-dec-priority-en.svg)
 
 ## Why ask an AI to find one button?
 
@@ -54,7 +54,7 @@ In June I kept the original screenshot and converted the coordinates just before
 
 ## Pause at 13 seconds and there’s another test to write
 
-When I first published this article in July 2025, I walked through connecting [Mobile Next’s Mobile MCP](https://github.com/mobile-next/mobile-mcp) to Cursor and Claude Desktop. Parts of my repository also draw on that project. This is **Mobile Next’s public demo**, linked from both repositories.
+When I first published this article in July 2025, I walked through connecting [Mobile Next’s Mobile MCP](https://github.com/mobile-next/mobile-mcp) to Cursor and Claude Desktop. Parts of my repository also draw on that project. The player below uses the link to **Mobile Next’s public demo** shared by both repositories.
 
 <video controls playsinline preload="metadata" aria-label="Mobile Next demo. An agent opens the first YouTube result that meets a view-count requirement." style="width:100%;height:auto;aspect-ratio:16/9;background:#102129;border-radius:10px" src="https://github.com/user-attachments/assets/c4e89c4f-cc71-4424-8184-bdbc8c638fa1"></video>
 

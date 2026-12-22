@@ -1,30 +1,30 @@
 ---
-title: "폰 하네스 첫 커밋 14개월 전, 저는 이미 AI로 폰을 조작하고 있었습니다"
+title: "AI가 테스트폰에서 버튼을 찾아 누르기까지"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
 last_modified_at: 2026-12-22
-description: "2025년 5월, 모바일 테스트를 짜다가 Appium MCP로 AI가 화면을 보고 직접 누를 수 있게 만들었습니다. 당시 AI에게 하던 부탁 중 하나가 설정 화면의 History 아이콘을 찾아 달라는 거였습니다."
+description: "2025년 봄, Appium MCP로 모바일 테스트를 만들며 겪은 일입니다. AI가 찾아낸 버튼을 누르려면 왜 좌표를 절반으로 줄여야 했을까요?"
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 translation_url: /en/posts/mobile-mcp-setup-guide/
 pin: true
 ---
 
-[2025년 5월 31일, 제 Appium MCP에 기능 두 가지를 넣었습니다.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) AI가 폰의 스크린샷과 화면 구조를 한꺼번에 받아 보고, 누를 곳을 정하면 그 좌표로 폰을 터치할 수 있게 했습니다.
+> 사용자 설정 화면에서 History 아이콘을 찾아 Locator를 생성해줘
 
-요즘 [Phone Harness](https://github.com/phone-harness/phone-harness)가 맥에 띄운 아이폰 화면을 읽고 조작하는 걸 보면서 날짜를 한번 비교해 봤습니다. [Phone Harness의 첫 커밋은 2026년 8월 7일](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)입니다. **저는 그보다 14개월 먼저, 모바일 테스트를 짜면서 같은 아이디어를 구현해 쓰고 있었습니다.**
+[2025년 5월 24일에 LinkedIn에 올린 글](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7)에 적어 둔 요청입니다. 그때 저는 모바일 테스트를 짜면서 Appium MCP를 쓰고 있었습니다.
+
+일주일 뒤인 [5월 31일에는 제 Appium MCP에 두 가지 기능을 넣었습니다.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) 하나는 스크린샷과 화면 구조를 함께 읽는 기능이고, 다른 하나는 화면에서 고른 좌표를 누르는 기능입니다.
+
+두 번째 기능을 테스트할 때는 이런 경우까지 따져야 했습니다. 화면에서 찾은 위치가 가로 40, 세로 60인데, 실제로 터치할 좌표는 왜 20, 30일까?
+
+요즘 [Phone Harness](https://github.com/phone-harness/phone-harness)가 맥에 띄운 아이폰 화면을 읽고 조작하는 걸 보면 그때 고민했던 좌표 문제가 떠오릅니다. 두 저장소의 날짜를 나란히 놓고 보니 [Phone Harness의 첫 커밋](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)은 그로부터 14개월 뒤인 2026년 8월 7일이었습니다.
 
 ![2025년 5월 24일 Appium MCP 사용 기록, 5월 31일 화면 읽기와 터치 구현, 2026년 8월 7일 Phone Harness 첫 커밋](/assets/img/posts/renewal/field-dec-priority-ko.svg)
 
-그때 제가 AI에게 시키던 일은 이 정도였습니다.
-
-> 사용자 설정 화면에서 History 아이콘을 찾아 Locator를 생성해줘
-
-저장소를 만들기 일주일 전인 [2025년 5월 24일에 제가 LinkedIn에 올린 글](https://kr.linkedin.com/posts/%EA%B8%B0%ED%83%9C-%EA%B9%80-88597817a_ai-%EA%B8%B0%EC%88%A0%EC%9D%98-%EA%B8%89%EC%86%8D%ED%95%9C-%EB%B0%9C%EC%A0%84%EC%9C%BC%EB%A1%9C-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%BC%ED%95%98%EB%8A%94-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EA%B7%BC%EB%B3%B8%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B3%80%ED%95%98%EA%B3%A0-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4-activity-7331843118981402625-OFn7)에서 가져온 문장입니다.
-
 ## 버튼 하나 찾는 데 왜 AI까지 썼을까
 
-앱을 열어 보면 어디를 눌러야 하는지 금방 알 수 있습니다. 그런데 테스트를 짜려면 다음번에 앱을 열었을 때도 같은 버튼을 찾아갈 수 있게 표시를 해 둬야 합니다. 그때 쓰는 단서가 로케이터입니다.
+사람 눈에는 설정 화면의 시계 모양 아이콘이 바로 보입니다. 테스트를 짤 때는 다음번에 앱을 열었을 때도 같은 아이콘을 찾아갈 방법이 필요합니다. 그때 쓰는 단서가 로케이터입니다.
 
 예전에는 제가 직접 화면을 하나씩 열고 요소를 뒤져 가며 그 단서를 찾았습니다. [여러 대의 폰으로 테스트를 돌릴 때](/posts/mobile-automation/)는 앱이 바뀌고 나서야 예전에 쓰던 이름으로 버튼을 못 찾는다는 걸 알게 되는 일도 많았습니다.
 
@@ -52,7 +52,7 @@ pin: true
 
 ## 13초에서 멈춰 보면, 테스트 하나가 더 보입니다
 
-이 글을 처음 올린 2025년 7월에는 [Mobile Next의 Mobile MCP](https://github.com/mobile-next/mobile-mcp)를 Cursor와 Claude Desktop에 연결하는 방법을 소개했습니다. 제 저장소에도 이 프로젝트를 바탕으로 작업한 부분이 있습니다. 아래는 두 저장소에 링크된 **Mobile Next의 공개 시연 영상**입니다.
+이 글을 처음 올린 2025년 7월에는 [Mobile Next의 Mobile MCP](https://github.com/mobile-next/mobile-mcp)를 Cursor와 Claude Desktop에 연결하는 방법을 소개했습니다. 제 저장소에도 이 프로젝트를 바탕으로 작업한 부분이 있습니다. 아래 영상은 두 저장소에 공통으로 걸려 있는 **Mobile Next의 공개 시연 링크**에서 재생됩니다.
 
 <video controls playsinline preload="metadata" aria-label="Mobile Next 공개 시연. 유튜브 검색 결과에서 조회수 조건에 맞는 첫 영상을 엽니다." style="width:100%;height:auto;aspect-ratio:16/9;background:#102129;border-radius:10px" src="https://github.com/user-attachments/assets/c4e89c4f-cc71-4424-8184-bdbc8c638fa1"></video>
 
