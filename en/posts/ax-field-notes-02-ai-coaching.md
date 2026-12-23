@@ -10,6 +10,7 @@ translation_url: /posts/ax-field-notes-02-ai-coaching/
 description: "A lesson recording can reach the server even when the reply never reaches the classroom. I needed a way to decide when it was safe to retire the local copy."
 categories: [Automation, AX]
 tags: [AX, AI, coaching]
+contact_in_body: true
 ---
 
 Suppose the computer that recorded a lesson says the upload succeeded. Can I delete the recording on that computer now?

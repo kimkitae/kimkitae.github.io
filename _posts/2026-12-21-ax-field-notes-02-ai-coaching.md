@@ -8,6 +8,7 @@ categories: [Automation, AX]
 tags: [AX, AI, 코칭]
 translation_url: /en/posts/ax-field-notes-02-ai-coaching/
 pin: false
+contact_in_body: true
 ---
 
 수업을 녹음한 컴퓨터에 ‘업로드 성공’이 떴다고 해 보자. 이제 그 컴퓨터에 남은 파일을 지워도 될까?

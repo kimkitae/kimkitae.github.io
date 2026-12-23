@@ -8,6 +8,7 @@ categories: [Automation, AX]
 tags: [AX, ERP, 업무자동화]
 translation_url: /en/posts/ax-field-notes-01-erp/
 pin: false
+contact_in_body: true
 ---
 
 배정 규칙을 다 통과한 선생님이 두 분이라고 해 보자. 두 분 다 이 수업을 맡을 수 있다. 그럼 어느 분 이름을 시간표에 넣어야 할까?

@@ -10,6 +10,7 @@ translation_url: /posts/ax-field-notes-01-erp/
 description: "At a language school in the Philippines, two questions about assigning a teacher looked identical to me until I watched where the written rules ended."
 categories: [Automation, AX]
 tags: [AX, ERP, work-automation]
+contact_in_body: true
 ---
 
 Suppose two teachers meet every requirement for a class. Either can teach it. Whose name goes on the timetable?
