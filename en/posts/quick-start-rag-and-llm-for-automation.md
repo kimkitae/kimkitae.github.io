@@ -1,20 +1,20 @@
 ---
 layout: post
-title: "I went back to the sources under my Slack bot’s answers"
+title: "I gave my search tool two passages and got five results"
 author: KimKitae
 date: 2024-08-02 12:00:00 +0900
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/quick-start-rag-and-llm-for-automation/
 translation_url: /posts/quick-start-rag-and-llm-for-automation/
-description: "I put two synthetic passages into a search and asked for five nearest matches. The list came back full. The five lines did not point to five different passages. I was rerunning an example I had built in 2024."
+description: "I reran the search example I’d used with my Slack bot. The clue to four copies of one passage was in the empty slots."
 categories: [Automation, Testing, AI]
 tags: [Testing, AI]
 ---
 
 We’d accumulated a fair number of tests. When a similar scenario came up, I wanted to draw on the work we’d already done to write the next one. In 2024 I started by trying to train a model further.
 
-I wanted to keep the material local, so I ran Llama 3 through Ollama and tried fine-tuning too. Memory use was high, but what bothered me more came after training. Our automation functions changed often, and I wondered whether every change would mean retraining on updated examples.
+I wanted to keep the material local, so I ran Llama 3 through Ollama and tried fine-tuning it too. It used a lot of memory, but what bothered me more was what would come after training. Our automation functions changed often. Would I have to retrain on new examples every time they did?
 
 ## The team could stay in Slack
 
@@ -36,6 +36,6 @@ The search tool filled the three spare slots with [a missing-result marker](http
 
 *Three of the four apparent matches for the second passage were empty slots.*
 
-That was a synthetic reproduction. I can’t tell whether anyone saw it in Slack at the time.
+That result comes from the search part alone, reproduced with synthetic data. I can’t tell whether the same problem ever showed up in Slack at the time.
 
-When I see five references under an answer now, I want to open the second and third. Two passages from the same document might each tell me something useful. Four copies of the same passage still give me just one piece of evidence.
+If I see five references under an answer now, I want to open the second and third ones myself. Two different paragraphs from the same document may each be worth reading. If the same paragraph shows up four times, that is one piece of evidence, not four.

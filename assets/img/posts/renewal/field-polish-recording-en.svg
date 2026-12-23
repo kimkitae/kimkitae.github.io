@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="414" viewBox="0 0 696 414" role="img" aria-labelledby="t" lang="en"><title id="t">Which file did the server receive?</title><rect width="100%" height="100%" rx="24" fill="#eef5f3"/><g font-family="Arial, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<text x="30" y="48" font-size="31" font-weight="720" text-anchor="start" fill="#13393b">Which file did the server receive?</text>
+<rect x="22" y="72" width="652" height="88" fill="white" rx="12"/><path d="M188 86v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="126" font-size="25" font-weight="710" text-anchor="middle" fill="#17665d">Start</text>
+<text x="208" y="108" font-size="26" font-weight="690" text-anchor="start" fill="#17665d">Send the classroom recording</text>
+<text x="208" y="141" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">The upload begins</text>
+<rect x="22" y="168" width="652" height="88" fill="white" rx="12"/><path d="M188 182v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="222" font-size="25" font-weight="710" text-anchor="middle" fill="#34567d">In transit</text>
+<text x="208" y="204" font-size="26" font-weight="690" text-anchor="start" fill="#34567d">More audio arrives locally</text>
+<text x="208" y="237" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">The local file is longer now</text>
+<rect x="22" y="264" width="652" height="88" fill="white" rx="12"/><path d="M188 278v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="318" font-size="25" font-weight="710" text-anchor="middle" fill="#8e4d22">Receipt</text>
+<text x="208" y="300" font-size="26" font-weight="690" text-anchor="start" fill="#8e4d22">The server confirms the first file</text>
+<text x="208" y="333" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">Keep the longer copy on the device</text>
+<text x="33" y="397" font-size="24" font-weight="550" text-anchor="start" fill="#34555a">Test case  ·  One lesson, two versions of the recording.</text>
+</g></svg>

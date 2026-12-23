@@ -2,8 +2,8 @@
 title: "AI가 테스트폰에서 버튼을 찾아 누르기까지"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
-last_modified_at: 2026-12-22
-description: "2025년 5월, Appium MCP로 설정 화면의 History 아이콘을 찾았습니다. 아이폰에서는 스크린샷과 터치에 쓰는 좌표 단위가 달랐습니다."
+last_modified_at: 2026-12-24
+description: "2025년 5월, Appium MCP로 설정 화면의 History 아이콘을 찾았습니다. 아이폰에서는 스크린샷과 터치의 좌표 단위가 달랐습니다."
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 translation_url: /en/posts/mobile-mcp-setup-guide/
@@ -16,9 +16,9 @@ pin: true
 
 일주일 뒤인 [5월 31일에는 제 Appium MCP에 두 가지 기능을 넣었습니다.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) 하나는 스크린샷과 화면 구조를 함께 읽는 기능이고, 다른 하나는 화면에서 고른 좌표를 누르는 기능입니다.
 
-두 번째 기능을 테스트할 때는 이런 경우까지 따져야 했습니다. 화면에서 찾은 위치가 가로 40, 세로 60인데, 실제로 터치할 좌표는 왜 20, 30일까?
+두 번째 기능을 테스트할 때는 이런 경우도 따져야 했습니다. 예를 들어 배율이 2배인 화면의 스크린샷에서 가로 40, 세로 60인 곳을 골랐다면 실제 터치는 20, 30으로 보내야 합니다. 스크린샷은 픽셀로 재고 아이폰 터치는 포인트로 받기 때문입니다. 2배 화면에서는 1포인트가 가로와 세로로 각각 2픽셀이라 두 값을 2로 나눕니다.
 
-지금 [Phone Harness](https://github.com/phone-harness/phone-harness)는 맥에 띄운 아이폰 화면을 읽고 조작합니다. 이 글을 다시 쓰면서 두 저장소의 날짜를 나란히 놓아 봤습니다. [Phone Harness의 첫 커밋](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)은 그로부터 14개월 뒤인 2026년 8월 7일이었습니다.
+지금 [Phone Harness](https://github.com/phone-harness/phone-harness)는 맥에 띄운 아이폰 화면을 읽고 조작합니다. 이 글을 다시 쓰면서 두 저장소의 날짜를 나란히 놓아 봤습니다. [Phone Harness의 첫 커밋](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d)은 2026년 8월 7일입니다. 제가 그 두 기능을 넣고 14개월이 지난 뒤였습니다.
 
 ![2025년 5월 24일 Appium MCP 사용 기록, 5월 31일 화면 읽기와 터치 구현, 2026년 8월 7일 Phone Harness 첫 커밋](/assets/img/posts/renewal/field-dec-priority-ko.svg)
 
@@ -38,7 +38,7 @@ pin: true
 
 [제 appium-mcp 저장소](https://github.com/kimkitae/appium-mcp)에서 화면을 읽기 전에 먼저 할 일이 있었습니다. 테스트폰이 여러 대라면 그중 [어느 기기에 연결할지](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b)부터 정해야 했습니다. 기기를 고르고 나면 [스크린샷과 화면 구조](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb)를 같이 보고 버튼을 찾을 수 있었습니다.
 
-여기서 아이폰 좌표가 문제였습니다. 스크린샷에서는 픽셀로 위치를 재는데, 아이폰에 터치할 곳을 알려 줄 때는 포인트를 씁니다.
+좌표를 어느 단계에서 바꿀지는 6월과 12월에 한 번씩 손봤습니다.
 
 [6월 11일에 남긴 테스트](https://github.com/kimkitae/appium-mcp/pull/46)를 보면 화면 배율이 2배일 때 가로 40, 세로 60인 지점을 누르라고 했을 때, 실제 터치를 전달하는 쪽에 **가로 20, 세로 30**이 넘어가야 통과합니다. 손가락으로 쓸어 넘기는 동작은 출발점과 도착점을 모두 맞춰야 했습니다.
 
@@ -62,7 +62,7 @@ pin: true
 
 **13초에서** 잠깐 멈춰 보세요. 맨 위 영상은 210만 회, 그다음 영상은 160만 회입니다. **17초쯤** 첫 번째 영상이 열립니다.
 
-여기서 예전부터 테스트를 만들던 버릇이 나옵니다. 조회수를 읽고 조건에 맞는 영상을 골랐어도, 그냥 맨 위에 있는 영상을 눌렀어도 화면은 똑같습니다.
+여기서 예전부터 테스트를 만들던 버릇이 나옵니다. 조회수를 읽고 조건에 맞는 영상을 골랐든, 그냥 맨 위 영상을 눌렀든 제 눈앞의 화면은 똑같습니다.
 
 2025년 5월에도 테스트 전체를 AI에게 맡기지는 않았습니다. 화면에서 요소를 찾아 누르는 일은 도구가 해도, 어떤 값을 화면에 두고 무엇이 되어야 통과인지는 제가 정했습니다.
 

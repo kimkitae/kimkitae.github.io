@@ -1,49 +1,51 @@
 ---
 layout: post
-title: "Moving AI coaching to Baguio made me think about the second lesson"
+title: "Why our AI coaching tool needed a print button in Baguio"
 author: KimKitae
 date: 2026-12-22 09:16:51 +0800
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/03-baguio/
 translation_url: /posts/03-baguio/
-description: "Suppose the first lesson’s report arrives twice and the next lesson’s report arrives once. How many entries should a teacher see?"
+description: "Once we had analysed the lesson, the teacher’s next step depended on the campus."
 categories: [Automation, AX]
 tags: [AX, AI coaching, work-automation]
 pin: false
 contact_in_body: true
 ---
 
-Suppose a student gets yesterday’s report without a hitch. Today the teacher opens the previous feedback to start the next lesson. If two names on the roster look alike, which record should come up?
+One item on my checklist for bringing our AI coaching tool from Cebu to Baguio stood out. In Cebu, the print button had to be absent. In Baguio, it had to be there.
 
-That opening screen was the part I revisited when adapting AI coaching for Baguio. We knew whose lesson it was when we made the report. We had to establish that all over again when the next lesson began.
+Both campuses recorded lessons and analysed the English spoken in class. Why would only one of them need a print button?
 
-## What changed in Baguio
+## Where the report goes after class
 
-The first version of our coaching tool assumed an integration with the school’s ERP and Discord. Baguio worked differently. I made a limited set of changes so the campus could use coaching while the existing campus workflow stayed in place.
+In Cebu, we ran lessons with the school’s ERP system and delivered results through Discord. I’d built the original coaching tool around that whole routine.
 
-I didn’t need to rebuild the work we’d done on [recording and preserving a lesson](/en/posts/ax-field-notes-02-ai-coaching/). We could reuse audio analysis, speaker review, report checks and the way we displayed results.
+The way we [kept the recording](/en/posts/ax-field-notes-02-ai-coaching/) and distinguished the teacher’s voice from the student’s still worked for Baguio. The difference came after the analysis.
 
-In the design we worked on at the time, the teacher’s way into a lesson was the piece we separated. The teacher selects a registered student from that campus’s roster and loads the feedback belonging to that student. The same results screen opens different records depending on which roster the selection came from.
+In Baguio, teachers opened the transcript, corrected anything the system had misheard and printed the edited report on A4 paper.
 
-![An illustrative screen holding the match when Campus B cannot confirm its roster](/assets/img/posts/renewal/03-baguio/roster-en.png)
+![After lesson analysis, Cebu delivers feedback through Discord. In Baguio the teacher edits the transcript and prints the report on A4 paper.](/assets/img/posts/renewal/field-polish-baguio-flow-en.svg)
 
-*I used fictional names and campus labels to illustrate the design.*
+*How the two campuses handled the end of a lesson at the time.*
 
-Imagine Campus B’s roster is unavailable and Campus A has someone with the same name. Opening that person’s last report might work on screen, and the teacher would start the lesson looking at another student’s feedback.
+Checking the Baguio version meant going further than clicking Print. I needed to change a sentence on the screen and see which version came out on paper.
 
-Our design puts the match on hold here. Neither another campus’s roster nor the old ERP supplies a substitute student. This example and the lesson history below are hypothetical checks on that design.
+Suppose a teacher replays the recording and fixes one misheard word. If the print view pulls the original analysis, the teacher sees the correction on screen while the old word still appears on paper. That’s the case I wanted the print check to catch.
 
-## Another result for the same student
+## What the teacher needs next time
 
-Two requests can look almost identical. Someone sent the result of a lesson again, or the same student just finished a new lesson.
+Even with a paper handout, the teacher still needs the previous feedback to prepare for the next lesson. I couldn’t assume the Cebu ERP would be there. In the Baguio design I added a separate way for teachers to pick a student from their campus roster and open that student’s feedback.
 
 ![Sending lesson A twice leaves one entry. A new lesson B brings the total to two.](/assets/img/posts/renewal/03-baguio/history-en.png)
 
-*An example of the behaviour we designed for. Two submissions of A and one of B should leave two lessons in the history.*
+*An example of sending the same result twice and then finishing another lesson.*
 
-Deduplicating by student alone could erase the next lesson. Saving every submission as new could show the same feedback twice. That’s why the design distinguishes which lesson it is after confirming the student.
+Send yesterday’s result twice and it should appear once in the history. Finish a new lesson with the same student today and there should be a second entry. The student’s name alone can’t tell those cases apart, so the design also checks which lesson produced the result.
 
-That’s why I’d start my check by opening the second lesson. Even if I send the first report twice, the teacher should see it just once. When today’s lesson ends, a second entry should appear alongside yesterday’s.
+I can check the printout with a single sheet of paper. To check whether the coaching carries over, I’d open the student’s second lesson and look for the feedback from the first.
 
 [Write to me](mailto:kimkitae@kflowlabs.com) if you’re working on something similar.
+
+*Read next · [How one sentence became a practice exercise](/en/posts/04-student-reports/)*

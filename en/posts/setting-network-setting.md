@@ -3,28 +3,28 @@ layout: post
 title: "Ubuntu could see the network interface. It had no address."
 author: KimKitae
 date: 2024-10-28 12:00:00 +0900
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/setting-network-setting/
 translation_url: /posts/setting-network-setting/
-description: "The two jobs look identical until the machine restarts. Either way an address shows up on screen. The difference appears on the next boot."
+description: "Both jobs can look the same when the address first appears on screen. The next boot shows which setting stayed."
 categories: [server]
 tags: [ubuntu]
 ---
 
-Under the first screen in my Ubuntu networking notes I wrote that no IP address had been assigned yet. I could see the interface I wanted in the device list. I knew its name but had no address to use to reach the server.
+Under the first screen in my Ubuntu networking notes, I wrote that no IP address had been assigned yet. The interface I wanted was there in the device list. I knew its name, but I had no address for reaching the server.
 
 ## Why DHCP appeared twice
 
-One section described requesting an address directly on the running machine. The other used Netplan, Ubuntu’s network configuration tool, to specify that the interface should obtain an address automatically.
+One part of those notes requested an address directly on the running machine. Another used Netplan, Ubuntu’s network configuration tool, to tell the interface to obtain an address automatically. I wrote up the fixed-address setup separately.
 
-Both routes can leave me looking at the same thing, an interface with an address. The difference matters at the next boot. This time the server has to request an address without me sitting there to do it.
+Right after either DHCP step, I’d be looking at the same thing, an interface with an address. The difference shows at the next boot. That time the server has to get an address without me sitting there to ask for it.
 
 ![Three jobs in my notes. Connect now, Next startup, Fixed address](/assets/img/posts/renewal/field-dec-setting-network-setting-1-en.svg)
 
 *I’d record how the interface was configured alongside the address it received.*
 
-I also spotted a mistake in the older wireless example. I’d nested the device name one level too deep. In [Netplan’s wireless configuration](https://netplan.readthedocs.io/en/stable/netplan-yaml/), the actual interface belongs directly in the list of wireless devices, with the networks underneath it. I’d check the local device list before copying any name from an example.
+I also found a mistake in the older wireless example. I had nested the device name one level too deep. In [Netplan’s wireless configuration](https://netplan.readthedocs.io/en/stable/netplan-yaml/), the actual interface name goes directly under the wireless devices, with the networks underneath it. I’d check my own device list before copying a name from any example.
 
 ## If the server is somewhere else
 
@@ -34,4 +34,4 @@ Today I’d open a second terminal before confirming a remote change. I’d keep
 
 *How I’d check that I could start a fresh connection to the changed address.*
 
-It’s reassuring when the terminal I left open still responds after a change. What I want to see is the first line of a new session opened at the changed address. I’d keep the original connection open until I saw it.
+I’d leave the original session open and connect to the new address from another terminal. That tells me I can get back in now. I’d save the other check for the next planned reboot. Does the server get an address on its own, and can I start a fresh session at that address?

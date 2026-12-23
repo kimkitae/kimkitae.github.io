@@ -1,79 +1,65 @@
 ---
 layout: post
-title: "When an A1 report is rejected, separate the learner's level from the report's validity"
+title: "A student says “Yesterday I go.” What can I put in the report?"
 author: KimKitae
 date: 2026-12-23 09:00:01 +0800
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/04-student-reports/
 translation_url: /posts/04-student-reports/
-description: When conservative evaluation rules reject an A1 learner's report, separate the learner's level from what the report can claim from verified material, and review items one at a time without dropping needed holds.
+description: "When reports for beginners kept getting held up, I traced a single correction through the feedback we give students."
 categories: [Automation, AX]
 tags: [AX, AI coaching, student-reports]
 pin: false
 contact_in_body: true
 ---
 
-Student reports are being delivered now, and we keep improving them. One recurring problem was conservative evaluation conditions rejecting report generation.
+Imagine a student saying, “Yesterday I go to school.”
 
-Applying the existing AI rules to A1 students, beginners in English, sometimes produced a judgment that there was not enough evidence to make a report. So I adjusted several report sections, one at a time, so that low-level utterances could still produce useful learning material.
+I could ask the student to practise “Yesterday I went to school.” Could I also write in the report that they used the past tense correctly? The person who supplied “went” was the one making the correction.
 
-The distinction I kept was between how well the student spoke and what the report can claim from verified material. A beginner's imperfect utterance does not have to take away the exercises that can be built from it. The criteria below come from the implementation and quality records I worked with at the time; they are not an audit of current refusal rates or the current deployment.
+That distinction mattered when I was revising the AI coaching reports we send students. Beginners at A1 sometimes give short or unfinished answers. I’d set the review criteria so conservatively that when we lacked evidence of progress, we could also end up withholding a useful exercise.
 
-Here is a synthetic correction example for explanation. "Yesterday I go to school." is not real student speech. The meaning is clear, so it can be corrected to "Yesterday I went to school." and used as a practice sentence. What that supports is a practice target for saying the sentence accurately. To say the student has mastered the past tense or improved, we need comparison evidence.
+I started revising the report section by section. The difference is easiest to see when you put the student’s words next to the practice sentence.
 
 ![Synthetic diagram of a correction example and the limit of what it supports](/assets/img/posts/renewal/04-student-reports/practice-en.png)
 
-*Synthetic example showing "Yesterday I go to school." corrected to "Yesterday I went to school." for practice, with past-tense mastery left as an open question. Not real student records or a learning-outcome measurement.*
+*In this illustrative example, “yesterday” tells us when the student went to school.*
 
-## Different sections need different evidence
+## Who supplied the word?
 
-The review criteria I worked with examine the report's claims and learning content rather than the student's fluency. When the report shows a sentence the student actually said, it has to match that student's utterance. A correction has to preserve the original meaning. A proposed next exercise has to connect to a verified utterance and learning goal. An achievement or growth claim needs observation or comparison that supports the conclusion.
+The timing is clear, so changing “go” to “went” preserves the meaning. I don’t know why the student went to school or who went with them. Adding those details to make a smoother sentence would give the student a story they never told.
 
-Demanding proof that a student can already say a sentence fluently blocks an exercise proposal. Writing that the student has an ability just because we generated a practice sentence gives an evaluation with no evidence.
+The distinction matters when I count words, too. If the report proposes “went”, it can’t count that word as part of the student’s spoken vocabulary. Otherwise, the more vocabulary we suggest, the more words the student appears to have used.
 
-## At A1, one short sentence is already a practice target
+## When the sentence is already correct
 
-The A1 target in the implementation I worked with is one short practice sentence and one everyday new word. A short sentence the student already said correctly can be practiced as it is, and when the meaning is clear a minimal grammar correction can be the practice target. That number is the goal of that implementation, not a universal standard for all A1 learners.
+For our A1 reports, I set a practice target of one short sentence and one new everyday word. I tied the suggested word to something the student said, without assuming they didn’t know it.
 
-The scope of the relaxation also had to be set. Past quality criteria applied the A1 simplification only to that level and did not lower a stored A2 or B1 level to A1 because an answer was short or fragmented. One short utterance and the student's stored level are separate things.
+Suppose a student says “I like music.” correctly. They can practise saying that same sentence again. I don’t have to make it longer just to find something to correct.
 
-The "Yesterday I go to school." correction example above is one such target. A short sentence the student already got right, such as "I like music." (also synthetic), is a practice target for saying that sentence accurately. It does not support a claim that the student can describe music taste fluently.
+I kept the size of the exercise separate from the student’s recorded level. An A2 or B1 student can give a short answer too. That alone doesn’t move them to A1.
 
-A correction and practice that keep a clear meaning are possible even when the sentence is not perfect. Filling in missing facts or guessing intent is a different problem. A student's experience or reason should not be manufactured from an ambiguous fragment.
+## What if all I hear is “apple”?
 
-Vocabulary proposals are separated too. If you mix the words a student actually used with words proposed for practice, a system-recommended expression can end up in the student's proficiency statistics. The working rule links the new word to the original utterance when proposing it, and does not assert that the student did not know it or originally meant that meaning.
+For beginners whose speech consists of individual words or letters, I made a separate exercise. Read the word, record it and listen back.
 
-## A separate path when only a word was spoken
-
-Beginner word-only material, a verified word or letters, has its own path that produces reading, recording, and self-check exercises. It also marks the limitation that there is not enough evidence to evaluate sentence construction or grammar.
-
-For example, if the verified word is "apple", the material can ask the student to read and record that word and listen back. It does not add sentences the student did not say, and it does not create evidence to judge grammar skill or growth. This example is also synthetic.
+If the only word we can attribute to the student is “apple”, they can still listen to themselves say it. I can’t assess their grammar from that one word.
 
 ![Synthetic diagram of a single-word practice and what it cannot assess](/assets/img/posts/renewal/04-student-reports/word-en.png)
 
-*Synthetic example where only the word "apple" is verified: read, record, and listen back, with sentence structure and grammar marked as lacking evidence. Not real student records or a learning outcome.*
+*An example of a practice exercise built around a single word.*
 
-The word path keeps the existing validation conditions: the student's utterance, speaker and ownership, and stored pronunciation evidence. Finding one word does not make the whole report pass automatically.
+If I can’t tell whether the student or the teacher said “apple”, I hold the exercise back. I first check who spoke, whether I have the right student’s lesson and whether the pronunciation evidence is on file.
 
-## What to keep and what to hold
+## The same word can lead to two decisions
 
-If I only tried to reduce the number of rejections, I could remove holds that are still needed. These are the inputs and expected results I would use to re-check. This list is a verification scenario, not executed test results.
+To test the rule, I’d keep the word and change one condition. If I can identify the student as the speaker, I can suggest the exercise. If I can’t identify the speaker, the suggestion should stop. Passing both cases would bring down the rejection count, but I might end up crediting a student with their teacher’s words.
 
-**A1 short correct sentence.** Allow a practice target grounded in that sentence.
-
-**A1 imperfect sentence with clear meaning.** Review a minimal correction that keeps the meaning; don't manufacture missing facts.
-
-**Word only, with speaker, ownership, and needed measurement verified.** Word practice, with the limit on sentence and grammar evidence marked.
-
-**Same word material with an unclear speaker.** Hold as needing verification.
-
-**Only filler hesitation, or no student evidence.** Don't manufacture learning content or achievement.
-
-I also split the review per item. Keeping the items that passed and repairing the items that were rejected reduces the chance that one weak section takes away help the other sections could give.
-
-Reports are still being delivered and improved. Next time a report is held, I will separate three things: is it the student's level, is that item's evidence actually insufficient, or was the proposal judged as if it were an achievement claim. Checking what was provided and on what evidence, alongside how many documents were generated, is what lets a report stay useful to the student.
+I split the review into sections so we could revise one item and keep the exercises that already passed. If I had time for one more check before sending a report, I’d go back to the original sentence. In this example, the student’s own words should still say “go”.
 
 ---
 
 Building learning reports or AI tools that fit your operational setting? Tell me at [kimkitae@kflowlabs.com](mailto:kimkitae@kflowlabs.com).
+
+*Read next · [Keeping the last word of a lesson](/en/posts/ax-field-notes-02-ai-coaching/)*

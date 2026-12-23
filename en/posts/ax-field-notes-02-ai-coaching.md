@@ -3,21 +3,21 @@ layout: post
 title: "The file I was least willing to delete in an AI coaching system"
 author: KimKitae
 date: 2026-12-21 10:07:18 +0800
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/ax-field-notes-02-ai-coaching/
 translation_url: /posts/ax-field-notes-02-ai-coaching/
-description: "A lesson recording can reach the server even when the reply never reaches the classroom. I needed a way to decide when it was safe to retire the local copy."
+description: "Suppose a recording grows a little during upload. Can I delete the local copy when the server confirms it received the file I sent?"
 categories: [Automation, AX]
 tags: [AX, AI, coaching]
 contact_in_body: true
 ---
 
-Suppose the computer that recorded a lesson says the upload succeeded. Can I delete the recording on that computer now?
+One of my tests for our AI coaching system requires the classroom computer to keep its copy of a recording even though the server received every byte I sent.
 
-In the AI coaching system I built, I can run the analysis again if a report turns out wrong. Lose the recording and I can’t recreate the teacher’s question or the answer a student paused to think through. I needed to know exactly which file that success message referred to.
+If a report comes out wrong, I can run the analysis again. Lose the recording and I can’t recover the teacher’s question or the answer a student thought about for so long. I had to decide exactly when I could delete the local copy.
 
-## Two recordings of almost the same length
+## What’s in the last second?
 
 We used to compare the length of the server recording with the length of the local one to decide what needed recovery. A difference of one second could slip through. Duration alone couldn’t tell me whether that second was silence or the last word of a sentence the student had worked hard to finish.
 
@@ -29,18 +29,24 @@ When a microphone disconnects and comes back, we keep the same recorder and swit
 
 Consider one of the cases we designed recovery around. The server saves the original. The connection drops just before the classroom computer gets the reply. A plain retry could send an entire lesson over the network twice.
 
-The server keeps the original and records enough information to check the size and contents of the file it received. If the reply is lost, it can rebuild that receipt from the stored original. Only an exact match with the local copy skips the second upload.
+The server keeps the original and records enough information to check the size and contents of the file it received. If the reply is lost, it can rebuild that receipt from the stored original. We skip the second upload only if the receipt matches the local file.
 
-An old success flag without evidence of which file arrived leaves the local recording in place. I was willing to spend the extra disk space while we lacked grounds to delete it.
+An old success flag without evidence of which file arrived leaves the local recording in place. I was willing to spend the extra disk space while we couldn’t tell which file the server had received.
 
 ![Stages from a classroom recording to a student’s individual report](/assets/img/posts/renewal/ax-field-notes-02-ai-coaching/ax-field-notes-02-ai-coaching-flow.en.png)
 
 *One stage can finish while the next is still waiting. This illustration follows a lesson through to the individual report.*
 
-## The test I keep coming back to
+## Why I kept the file after a successful upload
 
-Here’s a test I added. A little more audio lands at the end of the local file while the upload is in progress. The server receives every byte I sent. Its receipt is accurate.
+In the test I mentioned at the start, a little more audio arrives at the end of the local recording while the file is uploading. The server receives the entire file I sent. Its receipt is accurate.
 
-I still keep the local file. The one I’m about to delete has changed since I sent it. To answer the question I started with, I need one more detail beside the success message. Which version of the recording did the server receive?
+![Which file did the server receive?. Start · Send the classroom recording · The upload begins. In transit · More audio arrives locally · The local file is longer now. Receipt · The server confirms the first file · Keep the longer copy on the device](/assets/img/posts/renewal/field-polish-recording-en.svg)
+
+*Test case  ·  One lesson, two versions of the recording.*
+
+Deleting the local recording would still lose that last bit of audio. By then the file on the computer is different from the one the server confirmed it received.
 
 If you’ve faced a similar decision with recordings or field data, [I’d like to hear how you handled it](mailto:kimkitae@kflowlabs.com).
+
+*Read next · [How Cebu and Baguio hand out lesson reports](/en/posts/03-baguio/)*

@@ -3,11 +3,11 @@ layout: post
 title: "How I got AI to find and tap a button on a test phone"
 author: KimKitae
 date: 2025-07-15 12:00:00 +0900
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 lang: en
 permalink: /en/posts/mobile-mcp-setup-guide/
 translation_url: /posts/mobile-mcp-setup-guide/
-description: "In May 2025 I was using Appium MCP to find a History icon in Settings. On iOS the screenshot and the tap used different units."
+description: "In May 2025 I was using Appium MCP to find a History icon in Settings. On iOS the screenshot and the tap used different coordinate units."
 categories: [Automation, MobileTest]
 tags: [Mobile-MCP, MCP, Cursor, Claude, Appium, 모바일테스트]
 ---
@@ -18,9 +18,9 @@ That’s my translation of a line from [my LinkedIn post on May 24, 2025](https:
 
 [A week later, on May 31, I added two tools to my Appium MCP project.](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) One let the assistant inspect a screenshot alongside the structure of the screen. The other let it tap the phone at coordinates it picked.
 
-One of the cases I had to account for when testing that second tool still makes a good puzzle. If the button is 40 pixels across and 60 down in the screenshot, why would I send a tap to 20, 30?
+Here’s one of the cases I had to account for when testing that second tool. Say I pick a spot 40 across and 60 down in a screenshot from a 2× display. The tap has to go to 20, 30, because the screenshot is measured in pixels and the iPhone takes touches in points. At 2×, one point is two pixels in each direction, so both numbers get divided by two.
 
-Today [Phone Harness](https://github.com/phone-harness/phone-harness) can read and control an iPhone mirrored to a Mac. While revisiting this project, I lined up the two repository histories. [The first Phone Harness commit](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d) came 14 months later, on August 7, 2026.
+Today [Phone Harness](https://github.com/phone-harness/phone-harness) can read and control an iPhone mirrored to a Mac. While revisiting this project, I lined up the two repository histories. [The first Phone Harness commit](https://github.com/phone-harness/phone-harness/commit/22abed41df1ce5862b289e06e5534bc72704b21d) is dated August 7, 2026. That’s 14 months after I added those two tools.
 
 ![I wrote about using Appium MCP on May 24, 2025 and implemented screen inspection and taps on May 31. The first Phone Harness commit came on August 7, 2026.](/assets/img/posts/renewal/field-dec-priority-en.svg)
 
@@ -40,7 +40,7 @@ For new tests, I asked the assistant to find the control on the screen in front 
 
 Before the assistant could inspect a screen in [my appium-mcp project](https://github.com/kimkitae/appium-mcp), we had to settle a question that comes up as soon as there’s more than one test phone. [Which device should it connect to?](https://github.com/kimkitae/appium-mcp/commit/efe36e5ed272499116032c2ed75a12a7b7ee391b) Once I’d chosen one, the assistant could use [the screenshot and the screen structure together](https://github.com/kimkitae/appium-mcp/commit/5d3b65f735f7a90999d2e3ff511a4d6e77617dbb) to find the button.
 
-On the iPhone I ran into a mismatch. I measured positions on the screenshot in pixels, but the phone expected touch coordinates in points.
+I tried two different places to handle the conversion.
 
 In [a test I added on June 11](https://github.com/kimkitae/appium-mcp/pull/46), I asked for a tap at 40 across and 60 down on a 2× display. The test passed only if the driver received **20 across and 30 down**. For a swipe, I had to get both the starting point and the destination right.
 
@@ -64,7 +64,7 @@ When I first published this article in July 2025, I walked through connecting [M
 
 **Pause at 13 seconds.** The first result has 2.1 million views. The second has 1.6 million. **Around 17 seconds**, the first video opens.
 
-This is where an old testing habit kicks in. An agent that checked the view counts and one that simply tapped the top result would leave me looking at exactly the same screen.
+This is where an old testing habit kicks in. Whether an agent checked the view counts or simply tapped the top result, I’d be looking at exactly the same screen.
 
 In May 2025 I didn’t hand over the whole test to AI. The assistant could find and tap a button, and I still had to decide what values to put on the screen and what had to happen for the test to pass.
 

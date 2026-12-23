@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="414" viewBox="0 0 696 414" role="img" aria-labelledby="t" lang="ko"><title id="t">통과율에 들어가지 않는 질문</title><rect width="100%" height="100%" rx="24" fill="#eef5f3"/><g font-family="Arial, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<text x="30" y="48" font-size="31" font-weight="720" text-anchor="start" fill="#13393b">통과율에 들어가지 않는 질문</text>
+<rect x="22" y="72" width="652" height="88" fill="white" rx="12"/><path d="M188 86v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="126" font-size="25" font-weight="710" text-anchor="middle" fill="#17665d">승인 전</text>
+<text x="208" y="108" font-size="26" font-weight="690" text-anchor="start" fill="#17665d">결제 화면에서 주문 확인</text>
+<text x="208" y="141" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">예시에서 확인할 흐름입니다</text>
+<rect x="22" y="168" width="652" height="88" fill="white" rx="12"/><path d="M188 182v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="222" font-size="25" font-weight="710" text-anchor="middle" fill="#34567d">승인 직후</text>
+<text x="208" y="204" font-size="26" font-weight="690" text-anchor="start" fill="#34567d">여기서 연결을 끊을 수 있을까?</text>
+<text x="208" y="237" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">시험 환경에서 만들지 못한 상황</text>
+<rect x="22" y="264" width="652" height="88" fill="white" rx="12"/><path d="M188 278v60" stroke="#d0dfdc" stroke-width="2"/>
+<text x="105" y="318" font-size="25" font-weight="710" text-anchor="middle" fill="#8e4d22">앱 재실행</text>
+<text x="208" y="300" font-size="26" font-weight="690" text-anchor="start" fill="#8e4d22">결제한 주문이 남아 있을까?</text>
+<text x="208" y="333" font-size="25" font-weight="500" text-anchor="start" fill="#30484e">이번 결과만으로는 알 수 없습니다</text>
+<text x="33" y="397" font-size="24" font-weight="550" text-anchor="start" fill="#34555a">가상의 보고서  ·  실행하지 못한 검사는 실패 집계에도 없습니다.</text>
+</g></svg>
